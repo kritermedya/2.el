@@ -15,8 +15,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 svg{flex:none}
 .header{position:relative;z-index:2;background:var(--white);border-bottom:1px solid var(--line)}
 .header-inner{width:var(--shell);max-width:1700px;min-height:clamp(70px,5.6vw,102px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{width:clamp(126px,13.6vw,240px);margin-left:1.5%;flex:none;background:var(--deep);border-radius:12px;padding:3px 8px}
-.logo img{display:block;width:100%;height:auto}
+.logo{width:clamp(106px,10vw,150px);margin-left:1.5%;flex:none;background:transparent}
+.logo img{display:block;width:100%;height:auto;max-height:62px;object-fit:contain;object-position:left center}
 .nav,.header-actions{display:flex;align-items:center;gap:clamp(12px,2.5vw,45px)}
 .nav button,.header-actions button,.account summary{white-space:nowrap;font-size:clamp(14px,1.04vw,18px);font-weight:600}
 .nav button:hover,.icon-button:hover,.account summary:hover{color:var(--gold-ink)}
