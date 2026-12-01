@@ -19,7 +19,7 @@ export const content = {
     { id: 'oto', title: 'Oto İlanları', text: 'Otomobil, SUV, ticari ve daha fazlası', image: '/oto.webp' },
     { id: 'emlak', title: 'Emlak İlanları', text: 'Konut, arsa, iş yeri ve daha fazlası', image: '/emlak.webp' },
   ],
-  footer: '2.EL.TR · Oto ve Emlak',
+  footer: '2. El · Oto ve Emlak',
 }
 
 export const stages = ['ÇEK', 'HAZIRLANSIN', 'DÜZENLE', 'YAYINLA']

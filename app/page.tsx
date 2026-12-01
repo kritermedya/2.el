@@ -65,7 +65,7 @@ export default function Home() {
   return <>
     <header className="header">
       <div className="header-inner">
-        <a className="logo" href="#" aria-label="2.EL.TR ana sayfa"><img src={content.logo} alt="2.EL.TR" width="228" height="79"/></a>
+        <a className="logo" href="#" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El" width="228" height="79"/></a>
         <button className="menu-toggle icon-button" type="button" aria-label="Menü" aria-expanded={mobile} aria-controls="site-nav" onClick={() => setMobile(!mobile)}>{mobile ? <X/> : <Menu/>}</button>
         <nav id="site-nav" className={mobile ? 'nav open' : 'nav'} aria-label="Ana menü">
           <button onClick={() => browse('oto')}>Oto İlanları</button>
@@ -110,7 +110,7 @@ export default function Home() {
           <label className="query"><Search aria-hidden="true"/><input aria-label="İlan ara" placeholder={category === 'oto' ? 'Marka, model veya ilan no ile ara...' : 'Konum, emlak türü veya ilan no ile ara...'} value={query} onChange={event => setQuery(event.target.value)}/></label>
           <button className="yellow search-submit">Ara <ArrowRight/></button>
         </form>
-        <section className="features" aria-label="2.EL.TR özellikleri">
+        <section className="features" aria-label="2. El özellikleri">
           {content.features.map(feature => {
             const Icon = feature.id === 'match' ? MatchIcon : featureIcons[feature.id as keyof typeof featureIcons]
             return <button key={feature.id} className="feature" onClick={() => open(feature.id)}><Icon/><span><strong>{feature.title}</strong><small>{feature.text}</small></span></button>
