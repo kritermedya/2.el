@@ -3,7 +3,7 @@
 import {
   ArrowRight, Camera, CarFront, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight,
   Heart, House, Menu, Plus, Search, Send, Sparkles, SquarePen, UserRound, X,
-  Calculator, Zap, Columns2,
+  Calculator, Zap, Columns2, Moon, Sun,
 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { content, stages, listingImages } from './content'
@@ -34,6 +34,7 @@ export default function Home() {
   const [search, setSearch] = useState('')
   const [panel, setPanel] = useState('')
   const [mobile, setMobile] = useState(false)
+  const [navyTheme, setNavyTheme] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const listings = useRef<HTMLElement>(null)
   const slide = activeSlides[slideIndex]
@@ -62,10 +63,10 @@ export default function Home() {
     [item.title, item.location, item.id, item.specs].join(' ').toLocaleLowerCase('tr').includes(search.toLocaleLowerCase('tr'))
   ))
 
-  return <>
+  return <div className="site" data-theme={navyTheme ? 'navy' : 'yellow'}>
     <header className="header">
       <div className="header-inner">
-        <a className="logo" href="#" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El" width="228" height="79"/></a>
+        <a className="logo" href="#" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El" width="640" height="425"/></a>
         <button className="menu-toggle icon-button" type="button" aria-label="Menü" aria-expanded={mobile} aria-controls="site-nav" onClick={() => setMobile(!mobile)}>{mobile ? <X/> : <Menu/>}</button>
         <nav id="site-nav" className={mobile ? 'nav open' : 'nav'} aria-label="Ana menü">
           <button onClick={() => browse('oto')}>Oto İlanları</button>
@@ -74,6 +75,10 @@ export default function Home() {
           <button onClick={() => open('how')}>Nasıl Çalışır?</button>
         </nav>
         <div className="header-actions">
+          <button className="theme-toggle" type="button" aria-pressed={navyTheme} aria-label="Lacivert demo teması" title={navyTheme ? 'Sarı temaya geç' : 'Lacivert temaya geç'} onClick={() => setNavyTheme(current => !current)}>
+            {navyTheme ? <Sun aria-hidden="true"/> : <Moon aria-hidden="true"/>}
+            <span>{navyTheme ? 'Sarı tema' : 'Lacivert tema'}</span>
+          </button>
           <button className="icon-button favorites" aria-label="Favorilerim" onClick={() => open('favorites')}><Heart/></button>
           <details className="account">
             <summary><UserRound/><span>Hesabım</span><ChevronDown size={17}/></summary>
@@ -141,5 +146,5 @@ export default function Home() {
       <h2 id="dialog-title">{labels[panel]}</h2>
       {panel === 'how' ? <p>{stages.join(' → ')}</p> : <p>Bu bölüm ana sayfa tasarımı onaylandıktan sonra geliştirilecek.</p>}
     </dialog>
-  </>
+  </div>
 }
