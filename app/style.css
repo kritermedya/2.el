@@ -146,7 +146,7 @@ dialog h2{font-size:1.25rem;font-weight:700;margin:0 35px 12px 0}
 .theme-toggle:hover{background:var(--brand-yellow);color:var(--ink)}
 .site[data-theme="navy"]{background:var(--deep);color:var(--white)}
 [data-theme="navy"] .header{background:linear-gradient(110deg,#091f40,#17365f);border-color:#7288a9}
-[data-theme="navy"] .logo{background:#fff;border-radius:10px;padding:4px 7px}
+[data-theme="navy"] .logo{--logo-color:var(--brand-yellow)}
 [data-theme="navy"] .theme-toggle{color:var(--brand-yellow);background:#17365f;border-color:#7288a9}
 [data-theme="navy"] .theme-toggle:hover{color:var(--ink);background:var(--brand-yellow)}
 [data-theme="navy"] .nav button:hover,[data-theme="navy"] .icon-button:hover,[data-theme="navy"] .account summary:hover{color:var(--brand-yellow)}
@@ -175,3 +175,7 @@ dialog h2{font-size:1.25rem;font-weight:700;margin:0 35px 12px 0}
   .theme-toggle{min-height:34px;padding:0 7px}
   [data-theme="navy"] main{background:linear-gradient(#081f42 0,#17385f 520px,#2c568b 790px,#eaf3ff 1200px)}
 }
+
+.logo{--logo-color:var(--navy);position:relative}
+.logo::after{content:"";position:absolute;inset:0;background:var(--logo-color);mask:url('/logo.png') left center / contain no-repeat;pointer-events:none}
+.logo img{visibility:hidden;aspect-ratio:640 / 396}
