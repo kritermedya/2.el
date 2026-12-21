@@ -5,7 +5,8 @@ import {
   Heart, House, Menu, Plus, Search, Send, Sparkles, SquarePen, UserRound, X,
   Calculator, Zap, Columns2, Moon, Sun,
 } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { CompareDemo, SellDemo } from './DemoModules'
 import OpeningAnimation from './OpeningAnimation'
 import { content, stages, listingImages } from './content'
 import { exampleListings } from './example-listings'
@@ -36,10 +37,34 @@ export default function Home() {
   const [panel, setPanel] = useState('')
   const [mobile, setMobile] = useState(false)
   const [navyTheme, setNavyTheme] = useState(false)
+  const [compared, setCompared] = useState<string[]>([])
   const dialog = useRef<HTMLDialogElement>(null)
   const listings = useRef<HTMLElement>(null)
   const slide = activeSlides[slideIndex]
   const singleSlide = activeSlides.length === 1
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('compare')
+    if (id && exampleListings.some(item => item.id === id)) {
+      setCompared([id])
+      setPanel('compare')
+      dialog.current?.showModal()
+    }
+  }, [])
+
+  function toggleCompare(id: string) {
+    setCompared(current => {
+      if (current.includes(id)) return current.filter(entry => entry !== id)
+      const category = exampleListings.find(item => item.id === id)?.category
+      const compatible = current.filter(entry => exampleListings.find(item => item.id === entry)?.category === category)
+      return [...compatible.slice(-1), id]
+    })
+  }
+
+  function compareListing(id: string) {
+    if (!compared.includes(id)) toggleCompare(id)
+    open('compare')
+  }
 
   function open(id: string) {
     setPanel(id)
@@ -130,12 +155,13 @@ export default function Home() {
         </section>
         <section className="listings" ref={listings} aria-labelledby="featured">
           <div className="listing-head"><div><h2 id="featured">Öne Çıkan İlanlar</h2><p>Örnek ilanlar</p></div>
+            <button className="demo-primary" onClick={() => open('compare')}><Columns2 size={17}/> Karşılaştır {compared.length > 0 && `(${compared.length})`}</button>
             <div className="filters" aria-label="İlan vitrini kategorisi">{[['all','Tümü'],['oto','Oto'],['emlak','Emlak']].map(([id, name]) => <button key={id} aria-pressed={filter === id} onClick={() => { setFilter(id); setSearch('') }}>{name}</button>)}</div>
           </div>
           <div className="listing-grid">{visibleListings.map(item => <article className="listing" key={item.id}>
-            <button className="listing-picture" onClick={() => open('listing')} aria-label={item.title}><img src={listingImages[exampleListings.indexOf(item)]} alt="" loading="lazy"/></button>
-            <div className="listing-body"><h3>{item.title}</h3><strong>{item.price}</strong><p>{item.location}</p><small>{item.specs}</small>
-              <div className="listing-actions"><button aria-label="Favoriye ekle" onClick={() => open('favorites')}><Heart/></button><button aria-label="Not ekle" onClick={() => open('notes')}><SquarePen/></button><button aria-label="Karşılaştır" onClick={() => open('compare')}><Columns2/></button></div>
+            <a className="listing-picture" href={`/ilan/${item.id}/`} aria-label={item.title}><img src={listingImages[exampleListings.indexOf(item)]} alt="" loading="lazy"/></a>
+            <div className="listing-body"><h3><a href={`/ilan/${item.id}/`}>{item.title}</a></h3><strong>{item.price}</strong><p>{item.location}</p><small>{item.specs}</small>
+              <div className="listing-actions"><button aria-label="Favoriye ekle" onClick={() => open('favorites')}><Heart/></button><button aria-label="Not ekle" onClick={() => open('notes')}><SquarePen/></button><button aria-label="Karşılaştır" onClick={() => compareListing(item.id)}><Columns2/></button></div>
             </div>
           </article>)}</div>
           {!visibleListings.length && <p role="status">Örnek ilanlar arasında sonuç bulunamadı.</p>}
@@ -143,10 +169,10 @@ export default function Home() {
       </div>
     </main>
     <footer>{content.footer}</footer>
-    <dialog ref={dialog} aria-labelledby="dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
+    <dialog className={panel === 'sell' || panel === 'compare' ? 'demo-dialog' : ''} ref={dialog} aria-labelledby="dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <button className="close icon-button" aria-label="Kapat" onClick={() => dialog.current?.close()}><X/></button>
       <h2 id="dialog-title">{labels[panel]}</h2>
-      {panel === 'how' ? <p>{stages.join(' → ')}</p> : <p>Bu bölüm ana sayfa tasarımı onaylandıktan sonra geliştirilecek.</p>}
+      {panel === 'sell' ? <SellDemo/> : panel === 'compare' ? <CompareDemo selected={compared} toggle={toggleCompare}/> : panel === 'how' ? <p>{stages.join(' → ')}</p> : <p>Bu bölüm ana sayfa tasarımı onaylandıktan sonra geliştirilecek.</p>}
     </dialog>
   </div>
 }
