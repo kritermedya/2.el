@@ -44,7 +44,15 @@ export default function Home() {
   const singleSlide = activeSlides.length === 1
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('compare')
+    const params = new URLSearchParams(window.location.search)
+    const q = params.get('q')
+    if (q) {
+      setQuery(q)
+      setSearch(q)
+      setFilter('all')
+      window.setTimeout(() => listings.current?.scrollIntoView(), 100)
+    }
+    const id = params.get('compare')
     if (id && exampleListings.some(item => item.id === id)) {
       setCompared([id])
       setPanel('compare')
