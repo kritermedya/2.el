@@ -6,6 +6,7 @@ import {
   Calculator, Zap, Columns2, Moon, Sun,
 } from 'lucide-react'
 import { useRef, useState } from 'react'
+import OpeningAnimation from './OpeningAnimation'
 import { content, stages, listingImages } from './content'
 import { exampleListings } from './example-listings'
 
@@ -64,6 +65,7 @@ export default function Home() {
   ))
 
   return <div className="site" data-theme={navyTheme ? 'navy' : 'yellow'}>
+    <OpeningAnimation/>
     <header className="header">
       <div className="header-inner">
         <a className="logo" href="#" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El" width="640" height="425"/></a>
