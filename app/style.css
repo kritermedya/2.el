@@ -209,3 +209,51 @@ dialog h2{font-size:1.25rem;font-weight:700;margin:0 35px 12px 0}
   .header .theme-toggle,.header .favorites,.header .account{display:none}
   .header .header-post{padding:8px 10px;font-size:14px}
 }
+
+/* Two-level masthead */
+.masthead{position:relative;z-index:6;background:#fff;color:#10203a}
+.masthead-top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:linear-gradient(100deg,#fff,#fffdf5 52%,#fff);border-bottom:1px solid #e3e7ee}
+.masthead-socials,.masthead-utilities{display:flex;align-items:center;gap:9px}
+.masthead-socials a,.masthead-utilities button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dce3ed;background:#fff;border-radius:999px;min-height:30px;min-width:30px;color:#183356;transition:background .2s,transform .2s}
+.masthead-socials a:hover,.masthead-utilities button:hover{background:#ffdf6b;transform:translateY(-2px)}
+.masthead-utilities .masthead-ai{gap:6px;padding:5px 12px;font-size:13px;font-weight:700;color:#142d50;border-color:#e4c359;background:#fff8d6}
+.masthead-bar{position:relative;background:linear-gradient(105deg,#0b2345,#183b68 50%,#0b2345);border-top:2px solid #ffc900;border-bottom:2px solid #ffc900}
+.masthead-logo{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-24%);width:108px;height:108px;display:grid;place-items:center;background:#fff;border:5px solid #15365f;outline:2px solid #ffc900;box-shadow:0 5px 15px #071b3940;border-radius:50%;padding:12px}
+.masthead-logo img{width:100%;height:auto;object-fit:contain;display:block}
+.masthead-nav{display:grid;grid-template-columns:1fr 1fr;gap:128px;max-width:1700px;margin:auto;padding:0 3%;min-height:56px}
+.masthead-left,.masthead-right{display:flex;align-items:center;justify-content:space-around;gap:12px}
+.masthead-nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-weight:600;font-size:clamp(13px,1.1vw,18px);white-space:nowrap;transition:color .2s}
+.masthead-nav button:hover{color:#ffda52}
+.masthead-nav .masthead-post{background:#ffc900;color:#0b203e;border-radius:10px;padding:9px 15px;font-weight:700}
+.masthead-menu{display:none}
+.listing{position:relative;overflow:visible;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;isolation:isolate}
+.listing::after{content:'';position:absolute;z-index:-1;left:12%;right:12%;bottom:-12px;height:20px;border-radius:50%;background:#ffc400;filter:blur(15px);opacity:0;transition:opacity .25s}
+.listing:hover,.listing:focus-within{transform:translateY(-6px);border-color:#e7b928;box-shadow:0 10px 25px #86600026}
+.listing:hover::after,.listing:focus-within::after{opacity:.65}
+.listing-picture{border-radius:17px 17px 0 0}
+.listing-picture img{transition:transform .35s ease}
+.listing:hover .listing-picture img{transform:scale(1.04)}
+.switch{isolation:isolate}
+.switch::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:0;width:50%;border-radius:999px;background:var(--brand-yellow);box-shadow:0 3px 10px #d4a90044;transition:transform .3s cubic-bezier(.22,.8,.25,1)}
+.switch:has(button:nth-child(2)[aria-pressed=true])::before{transform:translateX(100%)}
+.switch button[aria-pressed=true]{background:transparent}
+[data-theme="navy"] .switch{background:#edf4ff}
+@media(max-width:1050px){
+  .masthead-nav{display:none;position:absolute;top:100%;left:0;right:0;max-width:none;padding:12px;background:#102c50;gap:8px;min-height:0;box-shadow:0 10px 20px #081b3440}
+  .masthead-nav.is-open{display:grid;grid-template-columns:1fr 1fr}
+  .masthead-left,.masthead-right{display:grid;justify-items:start;gap:4px}
+  .masthead-nav button{padding:10px}
+  .masthead-bar{min-height:52px;display:flex;align-items:center;padding:0 3%}
+  .masthead-menu{display:grid;place-items:center;color:white;width:40px;height:40px}
+}
+@media(max-width:700px){
+  .masthead-top{height:39px;padding:0 3%}
+  .masthead-socials,.masthead-utilities{gap:5px}
+  .masthead-socials a,.masthead-utilities button{min-width:26px;min-height:26px}
+  .masthead-utilities .masthead-ai{font-size:0;padding:5px}
+  .masthead-logo{width:74px;height:74px;padding:8px;border-width:4px;transform:translate(-50%,-20%)}
+  .masthead-bar{min-height:45px}
+  .masthead-nav.is-open{top:100%}
+  .listing:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.listing:hover,.listing:focus-within{transform:none}}

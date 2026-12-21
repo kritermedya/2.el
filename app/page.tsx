@@ -3,7 +3,7 @@
 import {
   ArrowRight, Camera, CarFront, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight,
   Heart, House, Menu, Plus, Search, Send, Sparkles, SquarePen, UserRound, X,
-  Calculator, Zap, Columns2, Moon, Sun,
+  Calculator, Zap, Columns2, Moon, Sun, Instagram, Facebook, Youtube, Linkedin,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { CompareDemo, SellDemo } from './DemoModules'
@@ -99,28 +99,36 @@ export default function Home() {
 
   return <div className="site" data-theme={navyTheme ? 'navy' : 'yellow'}>
     <OpeningAnimation/>
-    <header className="header">
-      <div className="header-inner">
-        <a className="logo" href="#" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El" width="640" height="425"/></a>
-        <button className="menu-toggle icon-button" type="button" aria-label="Menü" aria-expanded={mobile} aria-controls="site-nav" onClick={() => setMobile(!mobile)}>{mobile ? <X/> : <Menu/>}</button>
-        <nav id="site-nav" className={mobile ? 'nav open' : 'nav'} aria-label="Ana menü">
-          <button onClick={() => browse('oto')}>Oto İlanları</button>
-          <button onClick={() => browse('emlak')}>Emlak İlanları</button>
-          <button className="nav-divided" onClick={() => open('cost')}>Gerçek Maliyet</button>
-          <button onClick={() => open('how')}>Nasıl Çalışır?</button>
-        </nav>
-        <div className="header-actions">
-          <button className="theme-toggle" type="button" aria-pressed={navyTheme} aria-label="Lacivert demo teması" title={navyTheme ? 'Sarı temaya geç' : 'Lacivert temaya geç'} onClick={() => setNavyTheme(current => !current)}>
-            {navyTheme ? <Sun aria-hidden="true"/> : <Moon aria-hidden="true"/>}
-            <span>{navyTheme ? 'Sarı tema' : 'Lacivert tema'}</span>
-          </button>
-          <button className="icon-button favorites" aria-label="Favorilerim" onClick={() => open('favorites')}><Heart/></button>
-          <details className="account">
-            <summary><UserRound/><span>Hesabım</span><ChevronDown size={17}/></summary>
-            <button onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open'); open('notes') }}>Notlarım</button>
-          </details>
-          <button className="yellow header-post" onClick={() => open('sell')}><Plus/> İlan Ver</button>
+    <header className="masthead">
+      <div className="masthead-top">
+        <div className="masthead-socials" aria-label="Sosyal medya">
+          {[[Instagram,'Instagram','https://www.instagram.com/'],[Facebook,'Facebook','https://www.facebook.com/'],[Youtube,'YouTube','https://www.youtube.com/'],[Linkedin,'LinkedIn','https://www.linkedin.com/'],[Send,'Telegram','https://telegram.org/']].map(([Icon,name,url]) => {
+            const Symbol = Icon as typeof Instagram
+            return <a key={String(name)} href={String(url)} target="_blank" rel="noreferrer" aria-label={String(name)}><Symbol size={16}/></a>
+          })}
         </div>
+        <div className="masthead-utilities">
+          <button className="masthead-ai" onClick={() => open('sell')}><Sparkles size={16}/> Yapay Zekâ Asistanı</button>
+          <button aria-label="İlan ara" onClick={() => { document.getElementById('site-search')?.focus(); document.getElementById('site-search')?.scrollIntoView({behavior:'smooth',block:'center'}) }}><Search size={18}/></button>
+          <button aria-label="Tema değiştir" onClick={() => setNavyTheme(value => !value)}>{navyTheme ? <Sun size={18}/> : <Moon size={18}/>}</button>
+          <button aria-label="Favorilerim" onClick={() => open('favorites')}><Heart size={18}/></button>
+        </div>
+      </div>
+      <div className="masthead-bar">
+        <a className="masthead-logo" href="/" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El"/></a>
+        <button className="masthead-menu" type="button" aria-label="Menü" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? <X/> : <Menu/>}</button>
+        <nav className={mobile ? 'masthead-nav is-open' : 'masthead-nav'} aria-label="Ana menü">
+          <div className="masthead-left">
+            <button onClick={() => browse('oto')}><CarFront size={18}/> Oto İlanları</button>
+            <button onClick={() => browse('emlak')}><House size={18}/> Emlak İlanları</button>
+            <button onClick={() => open('compare')}><Columns2 size={18}/> Karşılaştır</button>
+          </div>
+          <div className="masthead-right">
+            <button onClick={() => open('cost')}>Gerçek Maliyet</button>
+            <button onClick={() => open('how')}>Nasıl Çalışır?</button>
+            <button className="masthead-post" onClick={() => open('sell')}><Plus size={18}/> İlan Ver</button>
+          </div>
+        </nav>
       </div>
     </header>
     <main>
@@ -147,7 +155,7 @@ export default function Home() {
             <button type="button" aria-pressed={category === 'oto'} onClick={() => setCategory('oto')}><CarFront/> Oto</button>
             <button type="button" aria-pressed={category === 'emlak'} onClick={() => setCategory('emlak')}><House/> Emlak</button>
           </div>
-          <label className="query"><Search aria-hidden="true"/><input aria-label="İlan ara" placeholder={category === 'oto' ? 'Marka, model veya ilan no ile ara...' : 'Konum, emlak türü veya ilan no ile ara...'} value={query} onChange={event => setQuery(event.target.value)}/></label>
+          <label className="query"><Search aria-hidden="true"/><input id="site-search" aria-label="İlan ara" placeholder={category === 'oto' ? 'Marka, model veya ilan no ile ara...' : 'Konum, emlak türü veya ilan no ile ara...'} value={query} onChange={event => setQuery(event.target.value)}/></label>
           <button className="yellow search-submit">Ara <ArrowRight/></button>
         </form>
         <section className="features" aria-label="2. El özellikleri">
