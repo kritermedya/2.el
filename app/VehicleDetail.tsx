@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, BadgeCheck, Calculator, ChevronLeft, ChevronRight, Fuel, Gauge, Heart, MapPin, MessageCircle, Phone, Palette, Settings2, Search, Plus, UserRound, CarFront } from 'lucide-react'
 import { content } from './content'
+import DetailFrame from './DetailFrame'
 import './vehicle-detail.css'
 
 const photos = [1,2,3,4,5,6].map(n => '/bmw-' + n + '.webp')
@@ -44,16 +45,7 @@ export default function VehicleDetail() {
   const move = (step: number) => setPhoto(i => (i + step + photos.length) % photos.length)
   const status = changed.has(selected) ? 'Değişen' : painted.has(selected) ? 'Boyalı' : 'Orijinal'
 
-  return <div className="vehicle-page">
-    <header className="vehicle-header">
-      <div className="vehicle-header-inner">
-        <a href="/" className="vehicle-logo" aria-label="2. El ana sayfa"><img src={content.logo} alt="2.el"/></a>
-        <form action="/" className="vehicle-search"><Search size={18}/><input name="q" aria-label="İlan ara" placeholder="Marka, model veya ilan ara"/></form>
-        <a href="/#featured"><CarFront size={20}/> <span>Kategoriler</span></a>
-        <button onClick={() => setFavorite(!favorite)} aria-label="Favori durumunu değiştir"><Heart size={21} fill={favorite ? '#ffc900' : 'none'}/> <span>Favorilerim</span></button>
-        <a className="vehicle-post" href="/"><Plus size={20}/> İlan Ver</a>
-      </div>
-    </header>
+  return <DetailFrame><div className="vehicle-page">
     <main className="vehicle-shell">
       <nav className="vehicle-crumb" aria-label="Sayfa yolu"><a href="/">Anasayfa</a> / <a href="/#featured">Vasıta</a> / <a href="/#featured">Otomobil</a> / <strong>BMW</strong></nav>
       <div className="vehicle-grid">
@@ -109,5 +101,5 @@ export default function VehicleDetail() {
       <section className="vehicle-similar"><h2>Benzer İlanlar</h2><div>{similar.map(([name,year,amount,img],i) => <a href="/#featured" key={i}><img src={photos[img-1]} alt=""/><span><strong>{name}</strong><small>{year} · Benzin · Otomatik</small><b>{amount}</b></span></a>)}</div></section>
       <a className="vehicle-return" href="/#featured"><ArrowLeft size={17}/> İlanlara dön</a>
     </main>
-  </div>
+  </div></DetailFrame>
 }

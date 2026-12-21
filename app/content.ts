@@ -23,4 +23,4 @@ export const content = {
 }
 
 export const stages = ['ÇEK', 'HAZIRLANSIN', 'DÜZENLE', 'YAYINLA']
-export const listingImages = ['/bmw-1.webp', '/ilan-oto-2.webp', '/ilan-emlak-1.webp', '/ilan-emlak-2.webp', '/demo-0.webp', '/demo-1.webp', '/demo-2.webp', '/demo-3.webp', '/demo-4.webp', '/demo-5.webp', '/demo-6.webp']
+export const listingImages = ['/bmw-1.webp', '/ilan-oto-2.webp', '/ilan-emlak-1.webp', '/ilan-emlak-2.webp', '/demo-0.webp', '/demo-1.webp', '/demo-2.webp', '/demo-3.webp', '/property-1.webp', '/demo-5.webp', '/demo-6.webp']

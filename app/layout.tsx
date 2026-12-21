@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './style.css'
+import SiteMotion from './SiteMotion'
 
 export const metadata: Metadata = {
   title: '2. El | Oto ve Emlak İlanları',
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function Layout({children}: Readonly<{children: React.ReactNode}>) {
-  return <html lang="tr"><body>{children}</body></html>
+  return <html lang="tr"><body><SiteMotion/>{children}</body></html>
 }
