@@ -176,3 +176,36 @@ dialog h2{font-size:1.25rem;font-weight:700;margin:0 35px 12px 0}
   [data-theme="navy"] main{background:linear-gradient(#081f42 0,#17385f 520px,#2c568b 790px,#eaf3ff 1200px)}
 }
 
+
+/* Centered circular brand header */
+.header{border-bottom:1px solid #e5eaf2;box-shadow:0 3px 16px #132b5210}
+.header-inner{position:relative;min-height:94px;justify-content:space-between;gap:14px}
+.header .logo,[data-theme="navy"] .header .logo{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:82px;height:82px;margin:0;padding:10px;
+  display:grid;place-items:center;border-radius:50%;
+  background:#fff;border:2px solid var(--brand-yellow);
+  box-shadow:0 0 0 4px #fff,0 5px 16px #10264b26;
+  z-index:3;transition:box-shadow .2s
+}
+.header .logo:hover{box-shadow:0 0 0 4px #fff,0 7px 20px #10264b40}
+.header .logo img{width:100%;height:auto;max-height:100%;aspect-ratio:640 / 219;object-fit:contain;object-position:center}
+.header .nav{order:1;gap:clamp(12px,1.7vw,28px)}
+.header .header-actions{order:2;margin-left:auto;gap:clamp(10px,1.3vw,23px)}
+.header .nav,.header .header-actions{width:calc(50% - 54px)}
+.header .header-actions{justify-content:flex-end}
+.header .nav button,.header .header-actions button,.header .account summary{font-size:clamp(13px,1vw,17px)}
+.header .nav-divided{padding-left:clamp(10px,1.4vw,24px)}
+@media(max-width:1200px){
+  .header .nav{display:none}
+  .header .nav.open{display:grid;position:absolute;left:0;right:auto;top:100%;width:min(320px,94vw);gap:0;padding:10px;background:var(--white);color:var(--ink);border:1px solid #dce3ed;border-radius:0 0 16px 16px;box-shadow:0 12px 26px #10264b20}
+  .header .nav button{text-align:left;padding:12px;border:0}
+  .header .menu-toggle{display:inline-grid;order:0;width:42px;height:42px;border:1px solid #dce3ed;border-radius:12px}
+}
+@media(max-width:700px){
+  .header-inner{min-height:72px}
+  .header .logo,[data-theme="navy"] .header .logo{width:60px;height:60px;padding:7px}
+  .header .header-actions{width:auto;gap:8px}
+  .header .theme-toggle,.header .favorites,.header .account{display:none}
+  .header .header-post{padding:8px 10px;font-size:14px}
+}
