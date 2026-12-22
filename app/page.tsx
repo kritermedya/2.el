@@ -13,6 +13,13 @@ import SiteHeader from './SiteHeader'
 import { content, stages, listingImages } from './content'
 import { exampleListings } from './example-listings'
 
+const groups = [
+  {id:'emlak',label:'Emlak',Icon:House,items:['Konut','İş Yeri','Arsa','Konut Projeleri','Bina','Devre Mülk','Turistik Tesis']},
+  {id:'oto',label:'Vasıta',Icon:CarFront,items:['Otomobil','Arazi, SUV & Pickup','Elektrikli Araçlar','Motosiklet','Minivan & Panelvan','Ticari Araçlar','Kiralık Araçlar','Deniz Araçları','Hasarlı Araçlar','Klasik Araçlar','Karavan','Tarım Araçları']}
+]
+function subcategory(item: typeof exampleListings[number]) {
+  return item.category==='emlak' ? 'Konut' : item.id==='oto-6' ? 'Arazi, SUV & Pickup' : 'Otomobil'
+}
 const urgent = new Set(['oto-2','emlak-2','oto-3','emlak-3','oto-8','emlak-9'])
 const stepIcons = [Camera, Sparkles, SquarePen, Send]
 const activeSlides = content.slides.filter(slide => slide.active).sort((a, b) => a.order - b.order)
@@ -27,6 +34,9 @@ export default function Home() {
   const [city,setCity] = useState('')
   const [slideIndex, setSlideIndex] = useState(0)
   const [category, setCategory] = useState('oto')
+  const [sub,setSub] = useState('')
+  const [expanded,setExpanded] = useState(false)
+  const [menuOpen,setMenuOpen] = useState(false)
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
   const [search, setSearch] = useState('')
@@ -93,6 +103,7 @@ export default function Home() {
   function browse(id: string, term = '') {
     if(id !== 'acil') setCategory(id)
     setFilter(id)
+    setSub('')
     setSearch(term)
     setMobile(false)
     listings.current?.scrollIntoView({ behavior: 'smooth' })
@@ -104,12 +115,36 @@ export default function Home() {
 
   const visibleListings = exampleListings.filter(item => (
     (!city || item.location.split(' · ')[0] === city) &&
+    (!sub || subcategory(item)===sub) &&
     (filter === 'all' || (filter === 'acil' ? urgent.has(item.id) : item.category === filter)) &&
     [item.title, item.location, item.id, item.specs].join(' ').toLocaleLowerCase('tr').includes(search.toLocaleLowerCase('tr'))
   ))
 
   return <div className="site" data-theme={navyTheme ? 'navy' : 'yellow'}>
-    <SiteHeader mobile={mobile} setMobile={setMobile} navyTheme={navyTheme} setNavyTheme={setNavyTheme} open={open} browse={browse} category={filter==='all'?category:filter} onLocationChange={value=>{setCity(value);listings.current?.scrollIntoView()}} onSearch={value=>{setQuery(value);setSearch(value);setFilter('all');listings.current?.scrollIntoView()}}/>
+    <SiteHeader mobile={mobile} setMobile={setMobile} navyTheme={navyTheme} setNavyTheme={setNavyTheme} open={open} browse={browse} category={filter==='all'?category:filter} onLocationChange={value=>{setCity(value);listings.current?.scrollIntoView()}} onSearch={value=>{setSub('');setQuery(value);setSearch(value);setFilter('all');listings.current?.scrollIntoView()}}/>
+    <div className="market-frame">
+      <aside className="market-side" aria-label="İlan kategorileri">
+        <button className="market-toggle" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{sub || 'Kategoriler'}<ChevronDown size={18}/></button>
+        <div className={menuOpen?'market-links expanded':'market-links'}>
+        {groups.map(({id,label,Icon,items})=>{
+          const pool=exampleListings.filter(x=>x.category===id && (!city||x.location.split(' · ')[0]===city))
+          function pick(value:string) {
+            setCategory(id)
+            setFilter(id)
+            setSearch('')
+            setQuery('')
+            setSub(value)
+            setMenuOpen(false)
+            requestAnimationFrame(()=>listings.current?.scrollIntoView({behavior:'smooth'}))
+          }
+          return <div className="market-group" key={id}>
+            <button className="market-parent" aria-pressed={filter===id&&!sub} onClick={()=>pick('')}><Icon size={19}/>{label}<small>{pool.length}</small></button>
+            {items.slice(0,expanded?items.length:9).map(name=><button key={name} aria-pressed={sub===name} onClick={()=>pick(name)}>{name}<small>{pool.filter(x=>subcategory(x)===name).length}</small></button>)}
+            {items.length>9&&<button className="market-more" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Daha az göster':'Tümünü göster'}<ChevronDown size={14}/></button>}
+          </div>
+        })}
+        </div>
+      </aside>
     <main>
       <section className="air-slide" aria-label="Hızlı ilan verme">
         <picture key={slide.desktop}><img src={slide.desktop} alt="" fetchPriority="high"/></picture>
@@ -137,9 +172,9 @@ export default function Home() {
           </button>)}
         </section>
         <section className="listings" ref={listings} aria-labelledby="featured">
-          <div className="listing-head"><div><h2 id="featured">{filter==='acil'?'Acil İlanlar':'Öne Çıkan İlanlar'}</h2><p>{city || 'Türkiye'} · {visibleListings.length} örnek ilan</p></div>
+          <div className="listing-head"><div><h2 id="featured">{sub || (filter==='acil'?'Acil İlanlar':'Öne Çıkan İlanlar')}</h2><p>{city || 'Türkiye'} · {visibleListings.length} örnek ilan</p></div>
             <button className="demo-primary" onClick={() => open('compare')}><KiyaslaBrand light/> {compared.length > 0 && `(${compared.length})`}</button>
-            <div className="filters" aria-label="İlan vitrini kategorisi">{[['all','Tümü'],['oto','Oto'],['emlak','Emlak'],['acil','Acil']].map(([id, name]) => <button key={id} aria-pressed={filter === id} onClick={() => { setFilter(id); setSearch('') }}>{name}</button>)}</div>
+            <div className="filters" aria-label="İlan vitrini kategorisi">{[['all','Tümü'],['oto','Oto'],['emlak','Emlak'],['acil','Acil']].map(([id, name]) => <button key={id} aria-pressed={filter === id} onClick={() => { setSub(''); setFilter(id); setSearch('') }}>{name}</button>)}</div>
           </div>
           <div className="listing-grid">{visibleListings.map(item => <article className="listing" key={item.id}>
             <a className="listing-picture" href={`/ilan/${item.id}/`} aria-label={item.title}>{urgent.has(item.id)&&<span className="urgent-label">ACİL</span>}<img src={listingImages[exampleListings.indexOf(item)]} alt="" loading="lazy"/></a>
@@ -150,7 +185,7 @@ export default function Home() {
           {!visibleListings.length && <p role="status">Örnek ilanlar arasında sonuç bulunamadı.</p>}
         </section>
       </div>
-    </main>
+    </main></div>
     <footer>{content.footer}</footer>
     <dialog className={panel === 'sell' || panel === 'compare' ? 'demo-dialog' : ''} ref={dialog} aria-labelledby="dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <button className="close icon-button" aria-label="Kapat" onClick={() => dialog.current?.close()}><X/></button>

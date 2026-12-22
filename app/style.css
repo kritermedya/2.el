@@ -396,3 +396,31 @@ body{font-size:72%}
 .site .listing-body :is(p,small),.site .category-label small{font-weight:400;line-height:1.5}
 .site .listing-body :is(p,small){font-size:12px}
 .site .premium-post,.site .banner-copy button{box-shadow:0 5px 14px #092e5566}
+
+.market-frame{width:min(1480px,95%);margin:auto;display:grid;grid-template-columns:216px minmax(0,1fr);gap:24px}
+.market-frame main{min-width:0;--home-width:100%}
+.market-side{margin-top:16px;color:#193654}
+.market-links{border:1px solid #e2e9ef;border-radius:16px;background:white;padding:6px 10px}
+.market-group{padding:8px 0}
+.market-group+.market-group{border-top:1px solid #e7edf3}
+.market-side .market-group button,.market-toggle{display:flex;align-items:center;width:100%;gap:6px;padding:6px 8px 6px 25px;border-radius:8px;text-align:left;font-size:12px;font-weight:400;line-height:1.4}
+.market-side small{margin-left:auto;color:#62738b;font-size:11px;font-variant-numeric:tabular-nums}
+.market-side .market-group .market-parent{font-weight:700;font-size:14px;padding:8px;gap:6px}
+.market-side .market-parent svg{color:#174777}
+.market-side button:hover{background:#f0f5fa}
+.market-side button[aria-pressed=true]{background:#fff3bf;color:#123459;font-weight:600}
+.market-side .market-group .market-more{font-weight:600;color:#285788}
+.market-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.market-side .market-toggle{display:none}
+@media(min-width:1740px){.market-frame{position:relative;width:1240px;display:block}.market-side{position:absolute;right:calc(100% + 18px);width:min(216px,calc(50vw - 655px));top:0}}
+@media(min-width:1021px) and (max-width:1390px){.site .market-frame .listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){
+.market-frame{display:block;width:var(--home-width)}
+.market-side{margin-top:12px}
+.market-side .market-toggle{display:flex;justify-content:space-between;padding:10px 14px;background:#f3f6fa;font-size:14px}
+.market-links{display:none}
+.market-links.expanded{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.market-side .market-group button{padding-left:6px;min-height:36px}
+.market-group+.market-group{border:0}
+.market-side .market-group .market-parent{font-size:13px}
+}
