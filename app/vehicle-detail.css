@@ -55,3 +55,26 @@
 @media(max-width:1050px){.avgrid{grid-template-columns:1fr 1fr}.av aside{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.avtools{margin:0}}
 @media(max-width:700px){.avgrid,.avbottom,.av aside{display:flex;flex-direction:column;gap:10px}.avgrid>*,.av aside>*{width:100%;min-width:0}.avtop>svg{display:none}.avtools{gap:9px}.avmedia{height:auto}.avpic{min-height:0;flex:none;aspect-ratio:1.85}.avseller{margin:0}.avfacts dl div{padding:6px 0}.avlarge .avpic{aspect-ratio:auto}}
 @media print{.premium-header,.avtools,.avtabs,.avprice button{display:none}}
+
+.avprice .avseller{margin:-18px -18px 15px;background:#fff;padding:16px 18px;gap:12px}
+.avseller img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.avseller b,.avseller small{display:block}
+.avseller b{font-size:17px}.avseller small{color:#586b82;font-size:12px}
+.avprice{background:linear-gradient(160deg,#ffdb59 15%,#fff5c9 34%,white 58%)}
+.avbottom .bodywork{grid-column:1/-1}
+.avbottom:has(.bodywork) .avdesc{grid-column:1/-1}
+.bodywork h2{background:linear-gradient(100deg,#e2f2ff,#f4f9ff);padding:13px 20px}
+.paintkey,.paintkey span,.partrows button,.partrows small{display:flex;align-items:center;gap:7px}
+.paintkey{flex-wrap:wrap;gap:10px 20px;padding:16px 20px;font-weight:600}
+.bodywork i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1px solid #1234}
+.partlayout{display:grid;grid-template-columns:40% 1fr;align-items:center;padding:0 20px 12px;gap:20px}
+.diagram{background:#f6f9fc;border-radius:14px;text-align:center;padding:12px}
+.diagram svg{margin:auto;width:100%;max-height:385px}
+.diagram g{cursor:pointer}.diagram g:hover path,.diagram g:focus path{stroke:#173963;stroke-width:3}
+.diagram b{display:block;margin:8px 0}
+.av .partrows button{width:100%;font-size:13px;font-weight:500;padding:7px 8px;border-bottom:1px solid #e9eff5;text-align:left}
+.partrows span{width:22px;color:#627085}
+.partrows small{margin-left:auto;font-size:12px;white-space:nowrap}
+.partrows button:is(:hover,[aria-pressed=true]){background:#e9f3ff;border-radius:7px}
+.bodywork>p{padding:12px 20px;color:#566981;background:#f7f9fb;font-size:12px}
+@media(max-width:700px){.partlayout{grid-template-columns:100%;padding:0 8px 8px}.diagram svg{max-height:330px}.paintkey{font-size:12px;padding:12px}.av .partrows button{font-size:12px;min-height:40px}.avprice .avseller{margin:-18px -18px 15px;width:auto}}

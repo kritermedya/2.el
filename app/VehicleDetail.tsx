@@ -5,19 +5,22 @@ import {listingImages} from './content'
 import {exampleListings} from './example-listings'
 import DetailFrame from './DetailFrame'
 import './vehicle-detail.css'
-const parts = [
-  { name: 'Ön tampon', d: 'M60 36 Q110 13 160 36 L161 55 Q110 43 59 55 Z' },
-  { name: 'Kaput', d: 'M60 59 Q110 47 160 59 L154 111 Q110 102 66 111 Z' },
-  { name: 'Sol ön çamurluk', d: 'M59 60 L66 112 L75 132 L58 133 L52 94 Z' },
-  { name: 'Sağ ön çamurluk', d: 'M161 60 L154 112 L145 132 L162 133 L168 94 Z' },
-  { name: 'Sol ön kapı', d: 'M58 139 L76 133 L80 211 L58 218 Z' },
-  { name: 'Sağ ön kapı', d: 'M162 139 L144 133 L140 211 L162 218 Z' },
-  { name: 'Sol arka kapı', d: 'M58 223 L80 216 L77 283 L58 291 Z' },
-  { name: 'Sağ arka kapı', d: 'M162 223 L140 216 L143 283 L162 291 Z' },
-  { name: 'Bagaj kapağı', d: 'M77 300 Q110 312 143 300 L155 337 Q110 348 65 337 Z' },
-  { name: 'Arka tampon', d: 'M64 343 Q110 354 156 343 L156 357 Q110 370 64 357 Z' },
+const pieces: [string,string,number,number][]=[
+ ['Ön tampon','M83 44Q150 12 217 44L217 67Q150 48 83 67Z',150,45],
+ ['Kaput','M84 74Q150 54 216 74L208 143Q150 128 92 143Z',150,102],
+ ['Sol ön çamurluk','M74 65L74 145H18V120Q53 117 50 78Z',55,124],
+ ['Sağ ön çamurluk','M226 65L226 145H282V120Q247 117 250 78Z',245,124],
+ ['Sol ön kapı','M18 152H74V235H18Z',46,193],
+ ['Sağ ön kapı','M226 152H282V235H226Z',254,193],
+ ['Tavan','M101 191Q150 183 199 191V279Q150 286 101 279Z',150,235],
+ ['Sol arka kapı','M18 242H74V323H39L18 293Z',46,278],
+ ['Sağ arka kapı','M226 242H282V323H261L282 293Z',254,278],
+ ['Sol arka çamurluk','M18 330H74V408L47 396Q51 358 18 355Z',55,350],
+ ['Sağ arka çamurluk','M226 330H282V408L253 396Q249 358 282 355Z',245,350],
+ ['Bagaj kapağı','M92 328Q150 340 208 328L216 393Q150 410 84 393Z',150,364],
+ ['Arka tampon','M83 401Q150 419 217 401V426Q150 452 83 426Z',150,423]
 ]
-
+const colors={'Orijinal':'#79d5b3','Boyalı':'#ffd15c','Lokal boyalı':'#87bfff','Değişen':'#ff9189','Bilinmiyor':'#dce3ec'}
 const tabs=['İlan Detayı','Özellikler','Ekspertiz','Boya & Değişen','Maliyet Hesapla','Konum']
 const icons=[FileText,Settings,ShieldCheck,Paintbrush,Calculator,MapPin]
 export default function VehicleDetail({item}:{item:typeof exampleListings[number]}){
@@ -36,11 +39,22 @@ export default function VehicleDetail({item}:{item:typeof exampleListings[number
  useEffect(()=>{try{save(localStorage.getItem('fav-'+id)==='1')}catch{}},[id])
  const changed=new Set(bmw?['Kaput','Sol ön kapı']:[]), painted=new Set(bmw?['Ön tampon','Sol ön çamurluk']:[])
  const arrows=photos.length>1&&<><button aria-label="Önceki fotoğraf" onClick={()=>setPhoto((photo+photos.length-1)%photos.length)}><ChevronLeft/></button><button aria-label="Sonraki fotoğraf" onClick={()=>setPhoto((photo+1)%photos.length)}><ChevronRight/></button></>
- const paint=<section className="avbox avpaint"><h2>Boya ve Değişen Parça</h2><div><svg viewBox="0 0 220 390" role="img" aria-label="Araç üstten görünüm parça şeması">
-                <path d="M57 36 Q110 8 163 36 L171 91 165 150 166 292 159 359 Q110 378 61 359 L54 292 55 150 49 91Z" fill="#dfe6ef" stroke="#65748a" strokeWidth="2"/>
-                <path d="M77 117 Q110 105 143 117 L139 145 Q110 135 81 145Z M82 151 Q110 140 138 151 L138 210 140 280 Q110 294 80 280 L82 210Z M80 284 Q110 295 140 284 L143 296 Q110 312 77 296Z" fill="#526984" stroke="#9eafc4"/>
-                {parts.map(part => <path key={part.name} d={part.d} fill={changed.has(part.name) ? '#ef7975' : painted.has(part.name) ? '#f5c34e' : '#cbd9e9'} stroke={selected === part.name ? '#122e59' : '#7d8da2'} strokeWidth={selected === part.name ? 3 : 1.3} onClick={() => setSelected(part.name)} style={{cursor:'pointer'}}/>)}
-              </svg><div>{bmw?<><p>Boyalı · Ön tampon, sol ön çamurluk</p><p>Değişen · Kaput, sol ön kapı</p><b>{selected} · {changed.has(selected)?'Değişen':painted.has(selected)?'Boyalı':'Orijinal'}</b></>:<p>Parça bilgisi paylaşılmamış.</p>}<p>Tramer bilgisi yok.</p></div></div></section>
+ function condition(name:string):keyof typeof colors{
+   if(!bmw||['Tavan','Sol arka çamurluk','Sağ arka çamurluk'].includes(name))return 'Bilinmiyor'
+   return changed.has(name)?'Değişen':painted.has(name)?'Boyalı':'Orijinal'
+ }
+ const paint=<section className="avbox bodywork"><h2><Paintbrush/>Boya ve Değişen Parça</h2>
+ <div className="paintkey">{Object.entries(colors).map(([name,color])=><span key={name}><i style={{background:color}}/>{name}</span>)}</div>
+ <div className="partlayout"><div className="diagram">
+ <svg viewBox="0 0 300 456" aria-label="Araç parça şeması" role="group">
+ <text x="150" y="16" textAnchor="middle" fontSize="13" fill="#48607a">▲ ÖN</text>
+ <path d="M91 150Q150 134 209 150L198 183Q150 175 102 183Z M102 287Q150 294 198 287L209 321Q150 333 91 321Z M83 158L94 190V279L83 311Z M217 158L206 190V279L217 311Z" fill="#415c78"/>
+ {pieces.map(([name,d,x,y],i)=><g key={name} role="button" tabIndex={0} aria-label={name+' '+condition(name)} aria-pressed={name===selected} onClick={()=>setSelected(name)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSelected(name)}}}>
+ <path d={d} fill={colors[condition(name)]} stroke={selected===name?'#102f55':'#91a3b5'} strokeWidth={selected===name?4:1} strokeLinejoin="round"/>
+ <text x={x} y={y+6} textAnchor="middle" fill="#102b49" fontWeight="700" fontSize="17">{i+1}</text></g>)}
+ </svg><b aria-live="polite">{selected} · {condition(selected)}</b></div>
+ <div className="partrows">{pieces.map(([name],i)=><button key={name} aria-pressed={name===selected} onClick={()=>setSelected(name)}><span>{i+1}</span>{name}<small><i style={{background:colors[condition(name)]}}/>{condition(name)}</small></button>)}</div></div>
+ <p>{bmw?'Örnek parça verileri. ': 'Parça bilgileri paylaşılmamış. '}Tramer sorgusu yapılmadı.</p></section>
  return <DetailFrame><main className="av">
  <nav><a href="/">Ana sayfa</a> › <a href="/oto">Oto İlanları</a> › {title}</nav>
  <div className="avgrid"><div className="avtop"><CarFront size={36}/><div><h1>{title}</h1>{year} · {gear} · {fuel}</div>
@@ -48,8 +62,8 @@ export default function VehicleDetail({item}:{item:typeof exampleListings[number
  <section className="avbox avmedia"><div className="avpic"><img src={photos[photo]} alt={title}/>{arrows}<button className="avzoom" aria-label="Büyüt" onClick={()=>gallery.current?.showModal()}><Maximize2/></button><small>{photo+1} / {photos.length}</small></div>
  {photos.length>1&&<div className="avthumb">{photos.map((src,i)=><button key={src} aria-pressed={photo===i} onClick={()=>setPhoto(i)}><img src={src} alt={'Fotoğraf '+(i+1)}/></button>)}</div>}</section>
  <section className="avbox avfacts"><h2><CarFront/>Temel Bilgiler</h2><dl>{facts.map(([key,val],i)=>{const Icon=symbols[i];return <div key={key}><Icon/><dt>{key}</dt><dd>{val}</dd></div>})}</dl></section>
- <aside><section className="avbox avprice"><strong>{price}</strong><p><MapPin/>{location}</p><p><Tag/>İlan no · {id}</p><button className="yellow" onClick={()=>notify('Örnek ilan için telefon numarası bulunmuyor.')}><Phone/>Telefonu Göster</button><button onClick={()=>message.current?.showModal()}><MessageCircle/>Mesaj Gönder</button></section>
- <section className="avbox avseller"><UserRound/><div><b>Bireysel satıcı</b><p>Örnek ilan</p></div></section><small role="status">{note}</small></aside>
+ <aside><section className="avbox avprice"><div className="avseller"><img src="/seller-demo.webp" alt=""/><div><b>Mert Kaya</b><small>Bireysel satıcı · Demo profil</small></div></div><strong>{price}</strong><p><MapPin/>{location}</p><p><Tag/>İlan no · {id}</p><button className="yellow" onClick={()=>notify('Örnek ilan için telefon numarası bulunmuyor.')}><Phone/>Telefonu Göster</button><button onClick={()=>message.current?.showModal()}><MessageCircle/>Mesaj Gönder</button></section>
+<small role="status">{note}</small></aside>
  <div className="avbox avtabs">{tabs.map((t,i)=>{const Icon=icons[i];return <button key={t} aria-pressed={tab===i} onClick={()=>choose(i)}><Icon/>{t}</button>})}</div>
  <div className="avbottom">
  {tab===0&&<section className="avbox avdesc"><h2>Açıklama</h2><p>{location} konumundaki {year} model {title}, {km} kullanımda. {gear} vitesli araç için istenen fiyat {price}.</p><h2><Star fill="#ffca12" color="#ffca12"/>Öne çıkan özellikler</h2>{[type,gear,fuel,...(bmw?['M Sport']:[])].map(x=><span key={x}>{x}</span>)}</section>}
