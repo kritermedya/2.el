@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  ArrowRight, Camera, CarFront, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight,
+  MessageCircle, Timer, ArrowRight, Camera, CarFront, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight,
   Heart, House, Menu, Plus, Search, Send, Sparkles, SquarePen, UserRound, X,
   Calculator, Zap, Columns2, Moon, Sun, Instagram, Facebook, Youtube, Linkedin,
 } from 'lucide-react'
@@ -166,11 +166,19 @@ export default function Home() {
           <label className="query"><Search aria-hidden="true"/><input id="site-search" aria-label="İlan ara" placeholder={category === 'oto' ? 'Marka, model veya ilan no ile ara...' : 'Konum, emlak türü veya ilan no ile ara...'} value={query} onChange={event => setQuery(event.target.value)}/></label>
           <button className="yellow search-submit">Ara <ArrowRight/></button>
         </form>
-        <section className="categories" aria-label="İlan kategorileri">
-          {content.categories.map(item => <button key={item.id} className="category" onClick={() => browse(item.id)}>
-            <span className="category-art"><img src={item.image} alt=""/></span><span className="category-label"><strong>{item.title}</strong><small>{item.text}</small></span><span className="category-arrow"><ArrowRight/></span>
-          </button>)}
+        <section aria-label="Hızlı işlemler" className="quick-pair">
+          <button onClick={()=>open('match')}><MessageCircle aria-hidden="true"/>Ne istediğini söyle, ilan seni bulsun</button>
+          <button onClick={()=>open('sell')}><Timer aria-hidden="true"/>30 saniyede ilan ver</button>
         </section>
+        <style>{`
+          .quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+          .quick-pair button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:10px 14px;border:1px solid #dce6f0;border-radius:14px;background:#f5f9fd;color:#13375d;font-size:15px;line-height:1.4}
+          .quick-pair button+button{background:#fff9e6;border-color:#f4e6b7}
+          .site .quick-pair button svg.lucide{scale:1;width:22px;height:22px;stroke-width:1.8}
+          .quick-pair button:hover{border-color:#9bb7d1;background:#ebf3fb}
+          .quick-pair button+button:hover{border-color:#e4c35a;background:#fff2bf}
+          @media(max-width:700px){.quick-pair{grid-template-columns:1fr;gap:7px}.quick-pair button{min-height:46px;font-size:13px;justify-content:flex-start;text-align:left}}
+        `}</style>
         <section className="listings" ref={listings} aria-labelledby="featured">
           <div className="listing-head"><div><h2 id="featured">{sub || (filter==='acil'?'Acil İlanlar':'Öne Çıkan İlanlar')}</h2><p>{city || 'Türkiye'} · {visibleListings.length} örnek ilan</p></div>
             <button className="demo-primary" onClick={() => open('compare')}><KiyaslaBrand light/> {compared.length > 0 && `(${compared.length})`}</button>
@@ -190,7 +198,16 @@ export default function Home() {
     <dialog className={panel === 'sell' || panel === 'compare' ? 'demo-dialog' : ''} ref={dialog} aria-labelledby="dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <button className="close icon-button" aria-label="Kapat" onClick={() => dialog.current?.close()}><X/></button>
       <h2 id="dialog-title">{panel==='compare'?<><KiyaslaBrand/> · Karar senin.</>:labels[panel]}</h2>
-      {panel === 'sell' ? <SellDemo/> : panel === 'compare' ? <CompareDemo selected={compared} toggle={toggleCompare}/> : panel === 'how' ? <p>{stages.join(' → ')}</p> : <p>Bu bölüm ana sayfa tasarımı onaylandıktan sonra geliştirilecek.</p>}
+      {panel === 'match' ? <form className="demo-tool" onSubmit={e=>{
+        e.preventDefault()
+        const term=String(new FormData(e.currentTarget).get('want')||'').trim()
+        setQuery(term); setSearch(term); setFilter('all'); setSub('')
+        dialog.current?.close()
+        listings.current?.scrollIntoView({behavior:'smooth'})
+      }}>
+        <label className="demo-field">Ne arıyorsun?<input required name="want" placeholder="Örneğin BMW veya 3+1" /></label>
+        <button className="demo-primary" type="submit">Eşleşen ilanları göster</button>
+      </form> : panel === 'sell' ? <SellDemo/> : panel === 'compare' ? <CompareDemo selected={compared} toggle={toggleCompare}/> : panel === 'how' ? <p>{stages.join(' → ')}</p> : <p>Bu bölüm ana sayfa tasarımı onaylandıktan sonra geliştirilecek.</p>}
     </dialog>
   </div>
 }
