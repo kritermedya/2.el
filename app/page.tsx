@@ -7,6 +7,8 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { CompareDemo, SellDemo } from './DemoModules'
+import { readProvince, provinces } from './location'
+import { KiyaslaBrand } from './Kiyasla'
 import SiteHeader from './SiteHeader'
 import { content, stages, listingImages } from './content'
 import { exampleListings } from './example-listings'
@@ -17,7 +19,7 @@ const activeSlides = content.slides.filter(slide => slide.active).sort((a, b) =>
 const labels: Record<string, string> = {
   sell: 'Hızlı İlan Ver', match: 'Akıllı Eşleşme', cost: 'Gerçek Maliyet Hesabı',
   notes: 'Notlarım', favorites: 'Favorilerim', compare: 'İlan Karşılaştırma',
-  how: 'Nasıl Çalışır?', listing: 'İlan ayrıntıları',
+  messages:'Mesajlar', login:'Giriş Yap', how: 'Nasıl Çalışır?', listing: 'İlan ayrıntıları',
 }
 
 function MatchIcon() {
@@ -29,6 +31,7 @@ function MatchIcon() {
 }
 
 export default function Home() {
+  const [city,setCity] = useState('')
   const [slideIndex, setSlideIndex] = useState(0)
   const [category, setCategory] = useState('oto')
   const [filter, setFilter] = useState('all')
@@ -45,8 +48,10 @@ export default function Home() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
+    const place=params.get('location')
+    setCity(place!==null && (!place || provinces.includes(place)) ? place : readProvince())
     const panel = params.get('panel')
-    if (panel && ['sell', 'compare', 'cost', 'how', 'favorites'].includes(panel)) {
+    if (panel && ['sell', 'compare', 'cost', 'how', 'favorites', 'messages', 'login'].includes(panel)) {
       setPanel(panel)
       dialog.current?.showModal()
     }
@@ -105,12 +110,13 @@ export default function Home() {
   }
 
   const visibleListings = exampleListings.filter(item => (
+    (!city || item.location.split(' · ')[0] === city) &&
     (filter === 'all' || item.category === filter) &&
     [item.title, item.location, item.id, item.specs].join(' ').toLocaleLowerCase('tr').includes(search.toLocaleLowerCase('tr'))
   ))
 
   return <div className="site" data-theme={navyTheme ? 'navy' : 'yellow'}>
-    <SiteHeader mobile={mobile} setMobile={setMobile} navyTheme={navyTheme} setNavyTheme={setNavyTheme} open={open} browse={browse}/>
+    <SiteHeader mobile={mobile} setMobile={setMobile} navyTheme={navyTheme} setNavyTheme={setNavyTheme} open={open} browse={browse} category={filter==='all'?category:filter} onLocationChange={value=>{setCity(value);listings.current?.scrollIntoView()}} onSearch={value=>{setQuery(value);setSearch(value);setFilter('all');listings.current?.scrollIntoView()}}/>
     <main>
       <section className="hero" aria-label="Hızlı ilan verme">
         <picture className="hero-art" key={slide.desktop}>
@@ -150,8 +156,8 @@ export default function Home() {
           </button>)}
         </section>
         <section className="listings" ref={listings} aria-labelledby="featured">
-          <div className="listing-head"><div><h2 id="featured">Öne Çıkan İlanlar</h2><p>Örnek ilanlar</p></div>
-            <button className="demo-primary" onClick={() => open('compare')}><Columns2 size={17}/> Karşılaştır {compared.length > 0 && `(${compared.length})`}</button>
+          <div className="listing-head"><div><h2 id="featured">Öne Çıkan İlanlar</h2><p>{city || 'Türkiye'} · {visibleListings.length} örnek ilan</p></div>
+            <button className="demo-primary" onClick={() => open('compare')}><KiyaslaBrand light/> {compared.length > 0 && `(${compared.length})`}</button>
             <div className="filters" aria-label="İlan vitrini kategorisi">{[['all','Tümü'],['oto','Oto'],['emlak','Emlak']].map(([id, name]) => <button key={id} aria-pressed={filter === id} onClick={() => { setFilter(id); setSearch('') }}>{name}</button>)}</div>
           </div>
           <div className="listing-grid">{visibleListings.map(item => <article className="listing" key={item.id}>
@@ -167,7 +173,7 @@ export default function Home() {
     <footer>{content.footer}</footer>
     <dialog className={panel === 'sell' || panel === 'compare' ? 'demo-dialog' : ''} ref={dialog} aria-labelledby="dialog-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <button className="close icon-button" aria-label="Kapat" onClick={() => dialog.current?.close()}><X/></button>
-      <h2 id="dialog-title">{labels[panel]}</h2>
+      <h2 id="dialog-title">{panel==='compare'?<><KiyaslaBrand/> · Karar senin.</>:labels[panel]}</h2>
       {panel === 'sell' ? <SellDemo/> : panel === 'compare' ? <CompareDemo selected={compared} toggle={toggleCompare}/> : panel === 'how' ? <p>{stages.join(' → ')}</p> : <p>Bu bölüm ana sayfa tasarımı onaylandıktan sonra geliştirilecek.</p>}
     </dialog>
   </div>

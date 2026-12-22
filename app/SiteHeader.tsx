@@ -1,8 +1,11 @@
 'use client'
-
 import type { Dispatch, SetStateAction } from 'react'
-import { CarFront, House, Columns2, Instagram, Facebook, Youtube, Linkedin, Send, Sparkles, Search, Moon, Sun, Heart, Plus, Menu, X } from 'lucide-react'
-import { content } from './content'
+import { useState } from 'react'
+import { CarFront, House, Calculator, CircleHelp, Search, Moon, Sun, Heart, Plus, Mail, UserRound } from 'lucide-react'
+
+import LocationPicker from './LocationPicker'
+import { KiyaslaBrand } from './Kiyasla'
+import './premium-header.css'
 
 type Props = {
   mobile: boolean
@@ -11,39 +14,42 @@ type Props = {
   setNavyTheme: Dispatch<SetStateAction<boolean>>
   open: (id: string) => void
   browse: (id: string) => void
+  onSearch?: (term: string) => void
+  onLocationChange?: (city: string) => void
+  category?: string
 }
 
-export default function SiteHeader({ mobile, setMobile, navyTheme, setNavyTheme, open, browse }: Props) {
-  return <header className="masthead">
-      <div className="masthead-top">
-        <div className="masthead-socials" aria-label="Sosyal medya">
-          {[[Instagram,'Instagram','https://www.instagram.com/'],[Facebook,'Facebook','https://www.facebook.com/'],[Youtube,'YouTube','https://www.youtube.com/'],[Linkedin,'LinkedIn','https://www.linkedin.com/'],[Send,'Telegram','https://telegram.org/']].map(([Icon,name,url]) => {
-            const Symbol = Icon as typeof Instagram
-            return <a key={String(name)} href={String(url)} target="_blank" rel="noreferrer" aria-label={String(name)}><Symbol size={16}/></a>
-          })}
+export default function SiteHeader({ navyTheme, setNavyTheme, open, browse, onSearch, onLocationChange, category }: Props) {
+  const [term,setTerm] = useState('')
+  function search() {
+    if(onSearch) onSearch(term.trim())
+    else window.location.href='/?q='+encodeURIComponent(term.trim())+'#featured'
+  }
+  return <header className="premium-header">
+    <svg className="ribbon" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sea" x2="0" y2="1"><stop stopColor="#194e80"/><stop offset="1" stopColor="#03294f"/></linearGradient></defs><path fill="url(#sea)" stroke="#ffca08" strokeWidth="2" d="M-5 44H195C242 44 231 88 283 88H1450V151H-5Z"/><path fill="#ffca08" d="M1310 150C1370 150 1362 88 1440 88V150Z"/></svg><div className="premium-wrap">
+      <a className="premium-logo" href="/" aria-label="2.el.tr ana sayfa">
+        <img src="/header-brand.webp" alt="2.el.tr"/>
+      </a>
+      <div className="premium-top">
+        <form className="premium-search" role="search" onSubmit={e=>{e.preventDefault();search()}}>
+          <Search size={25} strokeWidth={2.2}/><input aria-label="İlanlarda ara" placeholder="Kelime, ilan no veya marka/model ile ara..." value={term} onChange={e=>setTerm(e.target.value)}/><button type="submit">Ara</button>
+        </form>
+        <LocationPicker onChange={city=>{ if(onLocationChange) onLocationChange(city); else window.location.href='/?location='+encodeURIComponent(city)+'#featured' }}/>
+        <div className="premium-actions">
+          <button type="button" onClick={()=>open('favorites')} aria-label="Favoriler"><Heart/><span>Favoriler</span></button>
+          <button type="button" onClick={()=>open('messages')} aria-label="Mesajlar"><Mail/><span>Mesajlar</span></button>
+          <button type="button" onClick={()=>open('login')} aria-label="Giriş yap"><UserRound/><span>Giriş Yap</span></button>
         </div>
-        <div className="masthead-utilities">
-          <button className="masthead-ai" onClick={() => open('sell')}><Sparkles size={16}/> Yapay Zekâ Asistanı</button>
-          <button aria-label="İlan ara" onClick={() => { const field = document.getElementById('site-search'); if (field) { field.focus(); field.scrollIntoView({behavior:'smooth',block:'center'}) } else { window.location.href = '/?focus=search' } }}><Search size={18}/></button>
-          <button aria-label="Tema değiştir" onClick={() => setNavyTheme(value => !value)}>{navyTheme ? <Sun size={18}/> : <Moon size={18}/>}</button>
-          <button aria-label="Favorilerim" onClick={() => open('favorites')}><Heart size={18}/></button>
-        </div>
+        <button className="premium-post" type="button" onClick={()=>open('sell')}><Plus size={23} strokeWidth={2.6}/><span>Hızlı İlan Ver</span></button>
       </div>
-      <div className="masthead-bar">
-        <a className="masthead-logo" href="/" aria-label="2. El ana sayfa"><img src={content.logo} alt="2. El"/></a>
-        <button className="masthead-menu" type="button" aria-label="Menü" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? <X/> : <Menu/>}</button>
-        <nav className={mobile ? 'masthead-nav is-open' : 'masthead-nav'} aria-label="Ana menü">
-          <div className="masthead-left">
-            <button onClick={() => browse('oto')}><CarFront size={18}/> Oto İlanları</button>
-            <button onClick={() => browse('emlak')}><House size={18}/> Emlak İlanları</button>
-            <button onClick={() => open('compare')}><Columns2 size={18}/> Karşılaştır</button>
-          </div>
-          <div className="masthead-right">
-            <button onClick={() => open('cost')}>Gerçek Maliyet</button>
-            <button onClick={() => open('how')}>Nasıl Çalışır?</button>
-            <button className="masthead-post" onClick={() => open('sell')}><Plus size={18}/> İlan Ver</button>
-          </div>
-        </nav>
-      </div>
-    </header>
+      <nav className="premium-nav" aria-label="Ana menü">
+        <button aria-current={category === 'oto' ? 'page' : undefined} onClick={()=>browse('oto')}><CarFront/><span>Oto İlanları</span></button>
+        <button aria-current={category === 'emlak' ? 'page' : undefined} onClick={()=>browse('emlak')}><House/><span>Emlak İlanları</span></button>
+        <button className="premium-compare" onClick={()=>open('compare')} aria-label="Kıyasla - ilan karşılaştır"><KiyaslaBrand light/></button>
+        <button onClick={()=>open('cost')}><Calculator/><span>Gerçek Maliyet</span></button>
+        <button onClick={()=>open('how')}><CircleHelp/><span>Nasıl Çalışır?</span></button>
+        <button className="premium-theme" onClick={()=>setNavyTheme(v=>!v)} aria-label="Tema değiştir" title="Tema değiştir">{navyTheme?<Sun/>:<Moon/>}</button>
+      </nav>
+    </div>
+  </header>
 }

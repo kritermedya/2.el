@@ -19,7 +19,7 @@ export function ListingDetail({ item }: { item: Listing }) {
       </div>
       <aside className="demo-info"><span className="demo-badge">Örnek ilan</span><h1>{item.title}</h1><strong className="demo-price">{item.price}</strong>
         <p><MapPin size={16}/> {item.location}</p>
-        <a className="demo-primary" href={`/?compare=${item.id}#featured`}><Columns2 size={18}/> Karşılaştır</a>
+        <a className="demo-primary" href={`/?compare=${item.id}#featured`}><Columns2 size={18}/> Kıyasla</a>
       </aside>
     </div>
   </div>

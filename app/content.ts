@@ -4,7 +4,7 @@ export const content = {
     lines: ['SEN İLAN RESMİNİ ÇEK,', 'GERİSİNİ BİZE BIRAK!'],
     desktop: '/hero.webp',
     mobile: '/hero-mobile.webp',
-    button: 'Hemen İlan Ver',
+    button: 'Hızlı İlan Ver',
     action: 'sell',
     order: 1,
     active: true,

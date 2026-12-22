@@ -95,7 +95,7 @@ export default function VehicleDetail() {
             {([['Araç bedeli',price,setPrice],['Yıllık sigorta ve kasko',insurance,setInsurance],['Yıllık MTV',tax,setTax],['Yıllık bakım',maintenance,setMaintenance]] as const).map(([label,value,set]) => <label key={label}>{label} (TL)<input type="number" min="0" value={value} onChange={e => set(Math.max(0, Number(e.target.value)))}/></label>)}
             <strong>İlk yıl toplamı · {money(price + insurance + tax + maintenance)}</strong><small>Tutarlar tahminidir, düzenleyebilirsiniz.</small>
           </div>}
-          <a className="vehicle-secondary" href="/?compare=oto-1#featured">Karşılaştır <ArrowRight size={18}/></a>
+          <a className="vehicle-secondary" href="/?compare=oto-1#featured">Kıyasla <ArrowRight size={18}/></a>
         </aside>
       </div>
       <section className="vehicle-similar"><h2>Benzer İlanlar</h2><div>{similar.map(([name,year,amount,img],i) => <a href="/#featured" key={i}><img src={photos[img-1]} alt=""/><span><strong>{name}</strong><small>{year} · Benzin · Otomatik</small><b>{amount}</b></span></a>)}</div></section>
