@@ -11,4 +11,11 @@ export const exampleListings = [
   { id: 'emlak-3', category: 'emlak', title: 'Oran’da Manzaralı 3+1 Satılık Daire', price: '8.750.000 TL', location: 'Ankara · Oran', specs: '3+1 · 165 m² · Satılık' },
   { id: 'emlak-4', category: 'emlak', title: 'Bahçeli Modern Villa', price: '12.500.000 TL', location: 'İzmir · Urla', specs: '5+1 · 260 m² · Satılık' },
   { id: 'emlak-5', category: 'emlak', title: 'Balkonlu Şehir Dairesi', price: '6.200.000 TL', location: 'İstanbul · Üsküdar', specs: '2+1 · 110 m² · Satılık' },
+  {"id":"oto-7","category":"oto","title":"BMW 520i Sedan","price":"2.980.000 TL","location":"Bursa · Osmangazi","specs":"2020 · Otomatik · 62.000 km"},
+  {"id":"emlak-6","category":"emlak","title":"Site İçinde 3+1 Daire","price":"5.850.000 TL","location":"Ankara · Etimesgut","specs":"3+1 · 140 m² · Satılık"},
+  {"id":"oto-8","category":"oto","title":"Otomatik Sedan","price":"1.680.000 TL","location":"İzmir · Bornova","specs":"2022 · Otomatik · 51.000 km"},
+  {"id":"emlak-7","category":"emlak","title":"Geniş Salonlu Daire","price":"4.350.000 TL","location":"Bursa · Nilüfer","specs":"2+1 · 105 m² · Satılık"},
+  {"id":"oto-9","category":"oto","title":"BMW 5 Serisi","price":"3.450.000 TL","location":"İstanbul · Şişli","specs":"2022 · Otomatik · 38.000 km"},
+  {"id":"emlak-8","category":"emlak","title":"Bahçeli Villa","price":"9.850.000 TL","location":"Antalya · Döşemealtı","specs":"4+1 · 215 m² · Satılık"},
+  {"id":"emlak-9","category":"emlak","title":"Merkezi Konumda Daire","price":"3.950.000 TL","location":"Ankara · Yenimahalle","specs":"2+1 · 95 m² · Satılık"},
 ]

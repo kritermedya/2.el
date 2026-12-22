@@ -13,12 +13,12 @@ import SiteHeader from './SiteHeader'
 import { content, stages, listingImages } from './content'
 import { exampleListings } from './example-listings'
 
-const urgent = new Set(['oto-2','emlak-2','oto-3','emlak-3'])
+const urgent = new Set(['oto-2','emlak-2','oto-3','emlak-3','oto-8','emlak-9'])
 const stepIcons = [Camera, Sparkles, SquarePen, Send]
 const featureIcons = { cost: Calculator, sell: Zap, notes: SquarePen }
 const activeSlides = content.slides.filter(slide => slide.active).sort((a, b) => a.order - b.order)
 const labels: Record<string, string> = {
-  sell: 'Hızlı İlan Ver', match: 'Akıllı Eşleşme', cost: 'Gerçek Maliyet Hesabı',
+  sell: 'Hızlı İlan Ver', match: 'Sen ne aradığını söyle, ilan seni bulsun', cost: 'Gerçek Maliyet Hesabı',
   notes: 'Notlarım', favorites: 'Favorilerim', compare: 'İlan Karşılaştırma',
   messages:'Mesajlar', login:'Giriş Yap', how: 'Nasıl Çalışır?', listing: 'İlan ayrıntıları',
 }
@@ -120,9 +120,12 @@ export default function Home() {
     <SiteHeader mobile={mobile} setMobile={setMobile} navyTheme={navyTheme} setNavyTheme={setNavyTheme} open={open} browse={browse} category={filter==='all'?category:filter} onLocationChange={value=>{setCity(value);listings.current?.scrollIntoView()}} onSearch={value=>{setQuery(value);setSearch(value);setFilter('all');listings.current?.scrollIntoView()}}/>
     <main>
       <section className="air-slide" aria-label="Hızlı ilan verme">
-        <h1><button onClick={()=>open(slide.action)} aria-label={slide.button + ' — ' + slide.lines.join(' ')}>
-          <picture key={slide.desktop}><source media="(max-width:700px)" srcSet={slide.mobile}/><img src={slide.desktop} alt={slide.lines.join(' ')} fetchPriority="high"/></picture>
-        </button></h1>
+        <picture key={slide.desktop}><img src={slide.desktop} alt="" fetchPriority="high"/></picture>
+        <div className="banner-copy">
+          <h1>{slide.lines[0]}<br/>{slide.lines[1]}</h1>
+          <p>{slide.lines[2]}</p>
+          <button onClick={()=>open(slide.action)}>{slide.button}<ArrowRight size={17}/></button>
+        </div>
         {!singleSlide && <><button className="slider-arrow previous" aria-label="Önceki slayt" disabled={singleSlide} onClick={() => moveSlide(-1)}><ChevronLeft/></button>
         <button className="slider-arrow next" aria-label="Sonraki slayt" disabled={singleSlide} onClick={() => moveSlide(1)}><ChevronRight/></button>
         <div className="indicators">{activeSlides.map((item, index) => <button key={item.order} aria-label={`Slayt ${index + 1}`} aria-current={slideIndex === index} onClick={() => setSlideIndex(index)}/>)}</div></>}
