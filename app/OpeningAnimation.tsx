@@ -28,6 +28,6 @@ export default function OpeningAnimation() {
     if(event.target === event.currentTarget) setVisible(false)
   }}>
     <span className="opening-question">ELDE NELER VAR?</span>
-    <img className="opening-emblem" src="/brand-2el.webp" alt="" fetchPriority="high"/>
+    <img className="opening-emblem" src="/brand-navy.webp" alt="" fetchPriority="high"/>
   </div>
 }

@@ -1,5 +1,5 @@
 export const content = {
-  logo: '/brand-2el.webp',
+  logo: '/brand-navy.webp',
   slides: [{
     lines: ['Fotoğrafı sen çek,', 'ilanı biz hazırlayalım.', 'Yapay zekâ ilan bilgilerini senin için doldursun.'],
     desktop: '/villa-sedan.webp',

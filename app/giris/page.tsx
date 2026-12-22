@@ -21,7 +21,7 @@ export default function Login(){
  }
  return <main className="signin">
  <section>
- <a href="/" aria-label="Ana sayfa"><img src="/brand-2el.webp" alt="2.el.tr"/></a>
+ <a href="/" aria-label="Ana sayfa"><img src="/brand-navy.webp" alt="2.el.tr"/></a>
  {active?<><h1>Hoş geldin, {user.name}</h1><p>{user.label} demo hesabı · {user.email}</p>
  <a className="signin-primary" href={active==='seller'?'/?panel=sell':'/'}>{active==='seller'?'İlan ver':'İlanları keşfet'}<ArrowRight size={18}/></a>
  <button className="signin-link" onClick={()=>change(null)}>Çıkış yap</button></>:<>

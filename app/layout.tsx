@@ -9,7 +9,7 @@ const manrope = Manrope({subsets:['latin','latin-ext'], variable:'--font-manrope
 export const metadata: Metadata = {
   title: '2. El | Oto ve Emlak İlanları',
   description: '2. El otomobil ve emlak ilan platformu.',
-  icons: { icon: '/brand-icon.png' },
+  icons: { icon: '/brand-navy.png' },
 }
 
 export default function Layout({children}: Readonly<{children: React.ReactNode}>) {
