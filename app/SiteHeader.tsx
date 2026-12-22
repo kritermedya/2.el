@@ -1,7 +1,7 @@
 'use client'
 import type { Dispatch, SetStateAction } from 'react'
 import { useState } from 'react'
-import { CarFront, House, Calculator, CircleHelp, Search, Moon, Sun, Heart, Plus, Mail, UserRound } from 'lucide-react'
+import { CarFront, House, Calculator, Zap, Search, Moon, Sun, Heart, Plus, Mail, UserRound } from 'lucide-react'
 
 import LocationPicker from './LocationPicker'
 import { KiyaslaBrand } from './Kiyasla'
@@ -47,7 +47,7 @@ export default function SiteHeader({ navyTheme, setNavyTheme, open, browse, onSe
         <button aria-current={category === 'emlak' ? 'page' : undefined} onClick={()=>browse('emlak')}><House/><span>Emlak İlanları</span></button>
         <button className="premium-compare" onClick={()=>open('compare')} aria-label="Kıyasla - ilan karşılaştır"><KiyaslaBrand light/></button>
         <button onClick={()=>open('cost')}><Calculator/><span>Gerçek Maliyet</span></button>
-        <button onClick={()=>open('how')}><CircleHelp/><span>Nasıl Çalışır?</span></button>
+        <button aria-current={category==='acil'?'page':undefined} onClick={()=>browse('acil')}><Zap color="#ffd128"/><span>ACİL İlanlar</span></button>
         <button className="premium-theme" onClick={()=>setNavyTheme(v=>!v)} aria-label="Tema değiştir" title="Tema değiştir">{navyTheme?<Sun/>:<Moon/>}</button>
       </nav>
     </div>
