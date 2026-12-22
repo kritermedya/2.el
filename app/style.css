@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
-@font-face{font-family:Campton;src:url('/fonts/Campton-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Campton;src:url('/fonts/Campton-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Campton;src:url('/fonts/Campton-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:Campton;src:url('/fonts/Campton-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Campton;src:url('/fonts/Campton-ExtraBoldItalic.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
+
+
+
+
+
 
 :root{--brand-yellow:#ffc900;--navy:#142d65;--deep:#091f40;--ink:#08152f;--cream:#fff9e3;--line:#ede5cb;--gold-ink:#694b00;--white:#fff;--shell:94%;--muted:#526078}
 *{box-sizing:border-box}
-body{margin:0;background:var(--white);color:var(--ink);font-family:Campton,Arial,sans-serif}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font-inter),Arial,sans-serif;line-height:1.5}
 button{cursor:pointer}
 button:disabled{cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #77aaff;outline-offset:4px}
@@ -373,7 +373,7 @@ body{font-size:72%}
 .banner-copy{animation:copyIn .95s ease-out both}
 }
 @keyframes urgentPulse{50%{opacity:.57}}
-@keyframes postPulse{0%,100%{box-shadow:0 0 0 0 #ffca0800}50%{box-shadow:0 0 0 5px #ffca0830,0 4px 14px #ffca0840}}
+@keyframes postPulse{0%,100%{box-shadow:0 4px 10px #092e5538}50%{box-shadow:0 6px 19px #07366da1,0 2px 8px #103b7360}}
 @keyframes copyIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:700px){
 .site .air-slide{aspect-ratio:1020/1090}
@@ -385,3 +385,14 @@ body{font-size:72%}
 .site .banner-copy button{font-size:3.34cqw;min-height:36px}
 .site .features .feature:first-child :is(strong,small){font-size:11px}
 }
+
+:root{--ink:#172f4d;--muted:#52667b}
+.site button,.site .search button,.site .premium-top .premium-post{font-weight:600}
+.site .premium-nav button,.site .premium-actions button,.site .premium-location{font-weight:500}
+.site .banner-copy h1,.site .category-label strong,.site .listing-body strong,.site .listing-head h2,.site .demo-price,.opening-question{font-family:var(--font-manrope),Arial,sans-serif}
+.site .category-label strong,.site .listing-body h3{font-weight:600;letter-spacing:-.012em;line-height:1.35}
+.site .listing-body strong,.site .banner-copy h1,.site .demo-price{font-weight:700}
+.site .listing-body strong{font-variant-numeric:tabular-nums;color:#103e68;font-size:15px}
+.site .listing-body :is(p,small),.site .category-label small{font-weight:400;line-height:1.5}
+.site .listing-body :is(p,small){font-size:12px}
+.site .premium-post,.site .banner-copy button{box-shadow:0 5px 14px #092e5566}

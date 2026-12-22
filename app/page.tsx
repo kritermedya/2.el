@@ -15,7 +15,6 @@ import { exampleListings } from './example-listings'
 
 const urgent = new Set(['oto-2','emlak-2','oto-3','emlak-3','oto-8','emlak-9'])
 const stepIcons = [Camera, Sparkles, SquarePen, Send]
-const featureIcons = { cost: Calculator, sell: Zap, notes: SquarePen }
 const activeSlides = content.slides.filter(slide => slide.active).sort((a, b) => a.order - b.order)
 const labels: Record<string, string> = {
   sell: 'Hızlı İlan Ver', match: 'Sen ne aradığını söyle, ilan seni bulsun', cost: 'Gerçek Maliyet Hesabı',
@@ -23,13 +22,6 @@ const labels: Record<string, string> = {
   messages:'Mesajlar', login:'Giriş Yap', how: 'Nasıl Çalışır?', listing: 'İlan ayrıntıları',
 }
 
-function MatchIcon() {
-  return <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-    <path d="M5 40V23a17 17 0 1 1 11 16L5 44Z" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round"/>
-    <circle cx="24" cy="22" r="7" stroke="white" strokeWidth="3"/>
-    <path d="m29 27 5 5" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-  </svg>
-}
 
 export default function Home() {
   const [city,setCity] = useState('')
@@ -139,12 +131,6 @@ export default function Home() {
           <label className="query"><Search aria-hidden="true"/><input id="site-search" aria-label="İlan ara" placeholder={category === 'oto' ? 'Marka, model veya ilan no ile ara...' : 'Konum, emlak türü veya ilan no ile ara...'} value={query} onChange={event => setQuery(event.target.value)}/></label>
           <button className="yellow search-submit">Ara <ArrowRight/></button>
         </form>
-        <section className="features" aria-label="2. El özellikleri">
-          {content.features.map(feature => {
-            const Icon = feature.id === 'match' ? MatchIcon : featureIcons[feature.id as keyof typeof featureIcons]
-            return <button key={feature.id} className="feature" onClick={() => open(feature.id)}><Icon/><span><strong>{feature.title}</strong><small>{feature.text}</small></span></button>
-          })}
-        </section>
         <section className="categories" aria-label="İlan kategorileri">
           {content.categories.map(item => <button key={item.id} className="category" onClick={() => browse(item.id)}>
             <span className="category-art"><img src={item.image} alt=""/></span><span className="category-label"><strong>{item.title}</strong><small>{item.text}</small></span><span className="category-arrow"><ArrowRight/></span>
