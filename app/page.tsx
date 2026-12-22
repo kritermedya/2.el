@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  MessageCircle, Timer, ArrowRight, Camera, CarFront, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight,
+  MessageCircle, CheckCircle2, ScanLine, Pencil, ArrowRight, Camera, CarFront, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight,
   Heart, House, Menu, Plus, Search, Send, Sparkles, SquarePen, UserRound, X,
   Calculator, Zap, Columns2, Moon, Sun, Instagram, Facebook, Youtube, Linkedin,
 } from 'lucide-react'
@@ -168,7 +168,22 @@ export default function Home() {
         </form>
         <section aria-label="Hızlı işlemler" className="quick-pair">
           <button onClick={()=>open('match')}><MessageCircle aria-hidden="true"/>Ne istediğini söyle, ilan seni bulsun</button>
-          <button onClick={()=>open('sell')}><Timer aria-hidden="true"/>30 saniyede ilan ver</button>
+          <button className="sell-film" onClick={()=>open('sell')} aria-label="30 saniyede ilan ver">
+            <span className="film-phone" aria-hidden="true">
+              <img src="/bmw-1.webp" alt=""/>
+              <ScanLine/><span className="film-scan"/><span className="film-flash"/>
+            </span>
+            <span className="film-caption">30 saniyede ilan ver
+              <span className="film-scenes" aria-hidden="true">
+                <span>Fotoğrafı çek</span>
+                <span><Sparkles/> Araç analiz ediliyor…</span>
+                <span>BMW 520i · 2021 · 48.500 km</span>
+                <span><Pencil/> Fiyat <b>3.250.000 TL</b></span>
+                <span><CheckCircle2/> Örnek ilan yayında</span>
+              </span>
+            </span>
+            <ArrowRight aria-hidden="true"/>
+          </button>
         </section>
         <style>{`
           .quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -178,6 +193,39 @@ export default function Home() {
           .quick-pair button:hover{border-color:#9bb7d1;background:#ebf3fb}
           .quick-pair button+button:hover{border-color:#e4c35a;background:#fff2bf}
           @media(max-width:700px){.quick-pair{grid-template-columns:1fr;gap:7px}.quick-pair button{min-height:46px;font-size:13px;justify-content:flex-start;text-align:left}}
+          .quick-pair .sell-film{padding:8px 14px;gap:14px;text-align:left}
+          .film-phone{position:relative;display:block;width:86px;height:49px;flex:none;background:#102e50;border:3px solid #102e50;border-radius:10px;overflow:hidden;box-shadow:0 3px 7px #11325920}
+          .film-phone img{width:100%;height:100%;object-fit:cover}
+          .site .sell-film .film-phone svg.lucide{position:absolute;inset:0;margin:auto;width:38px;height:38px;color:#fff;filter:drop-shadow(0 1px 2px #122b44)}
+          .film-scan,.film-flash{position:absolute;inset:0;opacity:0;background:white}
+          .film-scan{height:2px;background:#ffdb47;box-shadow:0 0 7px #ffda30}
+          .film-caption{display:block;min-width:0}
+          .film-scenes{display:grid;align-items:center;margin-top:3px;font-size:12px;line-height:18px;font-weight:500;color:#425874}
+          .film-scenes>span{grid-area:1/1;display:flex;align-items:center;gap:5px;opacity:0;white-space:nowrap}
+          .film-scenes>span:first-child{opacity:1}
+          .site .sell-film .film-scenes svg.lucide{width:14px;height:14px}
+          .film-scenes b{border-radius:4px;background:#ffeb99;padding:0 4px}
+          .film-scenes>span:last-child{color:#11674e}
+          @media(prefers-reduced-motion:no-preference){
+            .film-scenes>span{animation:film-step 10s ease-in-out infinite}
+            .film-scenes>span:nth-child(2){animation-delay:2s}
+            .film-scenes>span:nth-child(3){animation-delay:4s}
+            .film-scenes>span:nth-child(4){animation-delay:6s}
+            .film-scenes>span:nth-child(5){animation-delay:8s}
+            .film-phone img{animation:film-focus 10s ease-in-out infinite}
+            .film-phone svg{animation:film-target 10s ease-in-out infinite}
+            .film-flash{animation:film-shutter 10s ease infinite}
+            .film-scan{animation:film-analyse 10s linear infinite}
+            .film-scenes b{animation:film-edit 10s steps(12) infinite}
+          }
+          @keyframes film-step{0%,21%,100%{opacity:0;transform:translateY(2px)}3%,18%{opacity:1;transform:none}}
+          @keyframes film-focus{0%,100%{transform:scale(1.26)}14%,91%{transform:scale(1)}}
+          @keyframes film-target{0%,16%{opacity:1}19%,96%{opacity:0}100%{opacity:1}}
+          @keyframes film-shutter{0%,15%,20%,100%{opacity:0}17%{opacity:.85}}
+          @keyframes film-analyse{0%,20%{opacity:0;transform:translateY(0)}22%,37%{opacity:1}40%,100%{opacity:0;transform:translateY(43px)}}
+          @keyframes film-edit{0%,62%{clip-path:inset(0 100% 0 0)}73%,100%{clip-path:inset(0)}}
+          @media(max-width:700px){.quick-pair .sell-film{padding:8px 10px;gap:10px}.film-phone{width:70px;height:44px}.film-scenes{font-size:11px}.sell-film>svg{margin-left:auto}}
+          @media(max-width:380px){.sell-film>svg{display:none}.film-phone{width:60px}.film-scenes{font-size:10px}}
         `}</style>
         <section className="listings" ref={listings} aria-labelledby="featured">
           <div className="listing-head"><div><h2 id="featured">{sub || (filter==='acil'?'Acil İlanlar':'Öne Çıkan İlanlar')}</h2><p>{city || 'Türkiye'} · {visibleListings.length} örnek ilan</p></div>
