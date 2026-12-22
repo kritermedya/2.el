@@ -30,7 +30,7 @@ export default function SiteHeader({ navyTheme, setNavyTheme, open, browse, onSe
   return <header className="premium-header">
     <svg className="ribbon" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sea" x2="0" y2="1"><stop stopColor="#194e80"/><stop offset="1" stopColor="#03294f"/></linearGradient></defs><path fill="url(#sea)" stroke="#ffca08" strokeWidth="2" d="M-5 44H195C242 44 231 88 283 88H1450V151H-5Z"/><path fill="#ffca08" d="M1310 150C1370 150 1362 88 1440 88V150Z"/></svg><div className="premium-wrap">
       <a className="premium-logo" href="/" aria-label="2.el.tr ana sayfa">
-        <img src="/header-brand.webp" alt="2.el.tr"/>
+        <img src="/brand-2el.webp" alt="2.el.tr"/>
       </a>
       <div className="premium-top">
         <form className="premium-search" role="search" onSubmit={e=>{e.preventDefault();search()}}>

@@ -7,7 +7,7 @@ export default function OpeningAnimation() {
   const [visible, setVisible] = useState(false)
   const started = useRef(false)
   useEffect(() => {
-    const key = '2el:intro:v2'
+    const key = '2el:intro:v3'
     try {
       if (!started.current && sessionStorage.getItem(key)) return
       started.current = true
@@ -27,7 +27,7 @@ export default function OpeningAnimation() {
   return <div className="opening-screen" aria-hidden="true" onAnimationEnd={event => {
     if(event.target === event.currentTarget) setVisible(false)
   }}>
-    <span className="opening-question">Elde neler var</span>
-    <img className="opening-emblem" src="/header-brand.webp" alt="" fetchPriority="high"/>
+    <span className="opening-question">ELDE NELER VAR?</span>
+    <img className="opening-emblem" src="/brand-2el.webp" alt="" fetchPriority="high"/>
   </div>
 }
