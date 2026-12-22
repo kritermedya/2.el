@@ -1,12 +1,10 @@
 'use client'
-
-import { useState } from 'react'
-import { ArrowLeft, ArrowRight, BadgeCheck, Calculator, ChevronLeft, ChevronRight, Fuel, Gauge, Heart, MapPin, MessageCircle, Phone, Palette, Settings2, Search, Plus, UserRound, CarFront } from 'lucide-react'
-import { content } from './content'
+import {useState,useRef,useEffect} from 'react'
+import {CarFront,Heart,ArrowLeftRight,Printer,Share2,ChevronLeft,ChevronRight,Gauge,Palette,Calendar,Fuel,Settings2,Settings,MapPin,Tag,Phone,MessageCircle,UserRound,Calculator,ShieldCheck,Paintbrush,FileText,Star,X,Maximize2} from 'lucide-react'
+import {listingImages} from './content'
+import {exampleListings} from './example-listings'
 import DetailFrame from './DetailFrame'
 import './vehicle-detail.css'
-
-const photos = [1,2,3,4,5,6].map(n => '/bmw-' + n + '.webp')
 const parts = [
   { name: 'Ön tampon', d: 'M60 36 Q110 13 160 36 L161 55 Q110 43 59 55 Z' },
   { name: 'Kaput', d: 'M60 59 Q110 47 160 59 L154 111 Q110 102 66 111 Z' },
@@ -19,87 +17,49 @@ const parts = [
   { name: 'Bagaj kapağı', d: 'M77 300 Q110 312 143 300 L155 337 Q110 348 65 337 Z' },
   { name: 'Arka tampon', d: 'M64 343 Q110 354 156 343 L156 357 Q110 370 64 357 Z' },
 ]
-const changed = new Set(['Kaput', 'Sol ön kapı'])
-const painted = new Set(['Ön tampon', 'Sol ön çamurluk'])
-const similar = [
-  ['BMW 520i M Sport','2020','3.100.000 TL',2],
-  ['BMW 520i Luxury','2021','3.190.000 TL',6],
-  ['BMW 530i M Sport','2022','3.790.000 TL',5],
-  ['BMW 520i','2019','2.850.000 TL',1],
-] as const
 
-export default function VehicleDetail() {
-  const [photo, setPhoto] = useState(0)
-  const [favorite, setFavorite] = useState(false)
-  const [selected, setSelected] = useState('Kaput')
-  const [phone, setPhone] = useState(false)
-  const [message, setMessage] = useState(false)
-  const [sent, setSent] = useState(false)
-  const [body, setBody] = useState('')
-  const [price, setPrice] = useState(3250000)
-  const [insurance, setInsurance] = useState(45000)
-  const [tax, setTax] = useState(18000)
-  const [maintenance, setMaintenance] = useState(15000)
-  const [costOpen, setCostOpen] = useState(false)
-  const money = (n: number) => new Intl.NumberFormat('tr-TR').format(n) + ' TL'
-  const move = (step: number) => setPhoto(i => (i + step + photos.length) % photos.length)
-  const status = changed.has(selected) ? 'Değişen' : painted.has(selected) ? 'Boyalı' : 'Orijinal'
-
-  return <DetailFrame><div className="vehicle-page">
-    <main className="vehicle-shell">
-      <nav className="vehicle-crumb" aria-label="Sayfa yolu"><a href="/">Anasayfa</a> / <a href="/#featured">Vasıta</a> / <a href="/#featured">Otomobil</a> / <strong>BMW</strong></nav>
-      <div className="vehicle-grid">
-        <div className="vehicle-main">
-          <div className="vehicle-photo">
-            <img src={photos[photo]} alt={'BMW 520i M Sport galeri fotoğrafı ' + (photo + 1)}/>
-            <button className="vehicle-prev" onClick={() => move(-1)} aria-label="Önceki fotoğraf"><ChevronLeft/></button>
-            <button className="vehicle-next" onClick={() => move(1)} aria-label="Sonraki fotoğraf"><ChevronRight/></button>
-            <span>{photo + 1} / {photos.length}</span>
-          </div>
-          <div className="vehicle-thumbs">{photos.map((src, i) => <button key={src} aria-label={'Fotoğraf ' + (i + 1)} aria-pressed={photo === i} onClick={() => setPhoto(i)}><img src={src} alt=""/></button>)}</div>
-          <section className="vehicle-card"><h2>Araç Özellikleri</h2>
-            <div className="vehicle-specs">
-              {[[Gauge,'Kilometre','48.500 km'],[Settings2,'Vites','Otomatik'],[Fuel,'Yakıt Tipi','Benzin'],[Palette,'Renk','Beyaz'],[CarFront,'Model Yılı','2021']].map(([Icon,label,value]) => {
-                const Symbol = Icon as typeof Gauge
-                return <div key={String(label)}><Symbol size={19}/><span>{String(label)}</span><strong>{String(value)}</strong></div>
-              })}
-            </div>
-          </section>
-          <section className="vehicle-card"><h2>Boya ve Değişen Parça</h2><p className="vehicle-muted">Demo ekspertiz şeması · Parçalara dokunarak durumu görüntüleyin.</p>
-            <div className="vehicle-inspection">
-              <svg viewBox="0 0 220 390" role="img" aria-label="Araç üstten görünüm parça şeması">
+const tabs=['İlan Detayı','Özellikler','Ekspertiz','Boya & Değişen','Maliyet Hesapla','Konum']
+const icons=[FileText,Settings,ShieldCheck,Paintbrush,Calculator,MapPin]
+export default function VehicleDetail({item}:{item:typeof exampleListings[number]}){
+ const {id,title,price,location,specs}=item
+ const bmw=id==='oto-1'
+ const cover=listingImages[exampleListings.findIndex(x=>x.id===id)]
+ const photos=bmw?[1,2,3,4,5,6].map(n=>'/bmw-'+n+'.webp'):[cover]
+ const [year,gear,km]=specs.split(' · ')
+ const fuel=['oto-3','oto-6','oto-9'].includes(id)?'Dizel':'Benzin'
+ const type=id==='oto-6'?'SUV':'Sedan'
+ const facts=[['Kilometre',km],['Renk',bmw?'Beyaz':'Belirtilmedi'],['Model yılı',year],['Kasa tipi',type],['Yakıt tipi',fuel],['Motor hacmi',id==='oto-2'?'1.600 cc':'Belirtilmedi'],['Vites',gear],['Çekiş','Belirtilmedi']]
+ const symbols=[Gauge,Palette,Calendar,CarFront,Fuel,Settings,Settings2,CarFront]
+ const [photo,setPhoto]=useState(0),[tab,choose]=useState(0),[fav,save]=useState(false),[note,notify]=useState(''),[selected,setSelected]=useState('Kaput')
+ const [cost,setCost]=useState(['','',''])
+ const gallery=useRef<HTMLDialogElement>(null),message=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{try{save(localStorage.getItem('fav-'+id)==='1')}catch{}},[id])
+ const changed=new Set(bmw?['Kaput','Sol ön kapı']:[]), painted=new Set(bmw?['Ön tampon','Sol ön çamurluk']:[])
+ const arrows=photos.length>1&&<><button aria-label="Önceki fotoğraf" onClick={()=>setPhoto((photo+photos.length-1)%photos.length)}><ChevronLeft/></button><button aria-label="Sonraki fotoğraf" onClick={()=>setPhoto((photo+1)%photos.length)}><ChevronRight/></button></>
+ const paint=<section className="avbox avpaint"><h2>Boya ve Değişen Parça</h2><div><svg viewBox="0 0 220 390" role="img" aria-label="Araç üstten görünüm parça şeması">
                 <path d="M57 36 Q110 8 163 36 L171 91 165 150 166 292 159 359 Q110 378 61 359 L54 292 55 150 49 91Z" fill="#dfe6ef" stroke="#65748a" strokeWidth="2"/>
                 <path d="M77 117 Q110 105 143 117 L139 145 Q110 135 81 145Z M82 151 Q110 140 138 151 L138 210 140 280 Q110 294 80 280 L82 210Z M80 284 Q110 295 140 284 L143 296 Q110 312 77 296Z" fill="#526984" stroke="#9eafc4"/>
                 {parts.map(part => <path key={part.name} d={part.d} fill={changed.has(part.name) ? '#ef7975' : painted.has(part.name) ? '#f5c34e' : '#cbd9e9'} stroke={selected === part.name ? '#122e59' : '#7d8da2'} strokeWidth={selected === part.name ? 3 : 1.3} onClick={() => setSelected(part.name)} style={{cursor:'pointer'}}/>)}
-              </svg>
-              <div><div className="vehicle-legend"><span><i className="original"/> Orijinal</span><span><i className="painted"/> Boyalı</span><span><i className="changed"/> Değişen</span></div>
-                <p><strong>{selected}</strong> · {status}</p>
-                <div className="vehicle-parts">{parts.map(part => <button key={part.name} aria-pressed={selected === part.name} onClick={() => setSelected(part.name)}>{part.name}</button>)}</div>
-              </div>
-            </div>
-          </section>
-          <section className="vehicle-card"><h2>İlan Açıklaması</h2><p>2021 model BMW 520i M Sport. Otomatik vites, benzinli, beyaz renk. Araç bilgileri ve ekspertiz işaretleri demo amaçlıdır.</p></section>
-        </div>
-        <aside className="vehicle-card vehicle-summary">
-          <div className="vehicle-summary-top"><span className="vehicle-tag">Vasıta</span><button aria-label="Favoriye ekle" aria-pressed={favorite} onClick={() => setFavorite(!favorite)}><Heart fill={favorite ? '#ffc900' : 'none'}/></button></div>
-          <h1>BMW 520i M Sport</h1><p className="vehicle-muted">2021 · Otomatik · Benzin</p>
-          <strong className="vehicle-price">3.250.000 TL</strong>
-          <p className="vehicle-location"><MapPin size={19}/> Ankara, Çankaya</p>
-          <div className="vehicle-seller"><span><UserRound size={26}/></span><div><strong>Mert Kaya <BadgeCheck size={17} color="#1674dd"/></strong><small>Bireysel Satıcı · Demo</small></div></div>
-          <button className="vehicle-primary" onClick={() => setPhone(!phone)}><Phone size={19}/> {phone ? 'Telefonu gizle' : 'Telefonu Göster'}</button>
-          {phone && <p role="status">Demo telefon · 05** *** ** **</p>}
-          <button className="vehicle-secondary" onClick={() => setMessage(!message)}><MessageCircle size={19}/> Mesaj Gönder</button>
-          {message && <form className="vehicle-message" onSubmit={e => {e.preventDefault();setSent(true)}}><textarea required value={body} onChange={e => setBody(e.target.value)} placeholder="Mesajınızı yazın"/><button className="vehicle-primary">Demo mesajını hazırla</button>{sent && <small role="status">Mesaj hazır. Demo nedeniyle gönderilmedi.</small>}</form>}
-          <button className="vehicle-secondary" onClick={() => setCostOpen(!costOpen)} aria-expanded={costOpen}><Calculator size={19}/> Gerçek Maliyet Hesapla</button>
-          {costOpen && <div className="vehicle-cost">
-            {([['Araç bedeli',price,setPrice],['Yıllık sigorta ve kasko',insurance,setInsurance],['Yıllık MTV',tax,setTax],['Yıllık bakım',maintenance,setMaintenance]] as const).map(([label,value,set]) => <label key={label}>{label} (TL)<input type="number" min="0" value={value} onChange={e => set(Math.max(0, Number(e.target.value)))}/></label>)}
-            <strong>İlk yıl toplamı · {money(price + insurance + tax + maintenance)}</strong><small>Tutarlar tahminidir, düzenleyebilirsiniz.</small>
-          </div>}
-          <a className="vehicle-secondary" href="/?compare=oto-1#featured">Kıyasla <ArrowRight size={18}/></a>
-        </aside>
-      </div>
-      <section className="vehicle-similar"><h2>Benzer İlanlar</h2><div>{similar.map(([name,year,amount,img],i) => <a href="/#featured" key={i}><img src={photos[img-1]} alt=""/><span><strong>{name}</strong><small>{year} · Benzin · Otomatik</small><b>{amount}</b></span></a>)}</div></section>
-      <a className="vehicle-return" href="/#featured"><ArrowLeft size={17}/> İlanlara dön</a>
-    </main>
-  </div></DetailFrame>
+              </svg><div>{bmw?<><p>Boyalı · Ön tampon, sol ön çamurluk</p><p>Değişen · Kaput, sol ön kapı</p><b>{selected} · {changed.has(selected)?'Değişen':painted.has(selected)?'Boyalı':'Orijinal'}</b></>:<p>Parça bilgisi paylaşılmamış.</p>}<p>Tramer bilgisi yok.</p></div></div></section>
+ return <DetailFrame><main className="av">
+ <nav><a href="/">Ana sayfa</a> › <a href="/oto">Oto İlanları</a> › {title}</nav>
+ <div className="avgrid"><div className="avtop"><CarFront size={36}/><div><h1>{title}</h1>{year} · {gear} · {fuel}</div>
+ <div className="avtools"><button aria-pressed={fav} onClick={()=>{try{localStorage.setItem('fav-'+id,fav?'0':'1')}catch{}save(!fav)}}><Heart fill={fav?'#ffca12':'none'}/>{fav?'Favoride':'Favorilere ekle'}</button><a href={'/?compare='+id}><ArrowLeftRight/>Kıyasla</a><button onClick={async()=>{try{await navigator.clipboard.writeText(window.location.href);notify('Bağlantı kopyalandı.')}catch{notify(window.location.href)}}}><Share2/>Paylaş</button><button onClick={()=>window.print()}><Printer/>Yazdır</button></div></div>
+ <section className="avbox avmedia"><div className="avpic"><img src={photos[photo]} alt={title}/>{arrows}<button className="avzoom" aria-label="Büyüt" onClick={()=>gallery.current?.showModal()}><Maximize2/></button><small>{photo+1} / {photos.length}</small></div>
+ {photos.length>1&&<div className="avthumb">{photos.map((src,i)=><button key={src} aria-pressed={photo===i} onClick={()=>setPhoto(i)}><img src={src} alt={'Fotoğraf '+(i+1)}/></button>)}</div>}</section>
+ <section className="avbox avfacts"><h2><CarFront/>Temel Bilgiler</h2><dl>{facts.map(([key,val],i)=>{const Icon=symbols[i];return <div key={key}><Icon/><dt>{key}</dt><dd>{val}</dd></div>})}</dl></section>
+ <aside><section className="avbox avprice"><strong>{price}</strong><p><MapPin/>{location}</p><p><Tag/>İlan no · {id}</p><button className="yellow" onClick={()=>notify('Örnek ilan için telefon numarası bulunmuyor.')}><Phone/>Telefonu Göster</button><button onClick={()=>message.current?.showModal()}><MessageCircle/>Mesaj Gönder</button></section>
+ <section className="avbox avseller"><UserRound/><div><b>Bireysel satıcı</b><p>Örnek ilan</p></div></section><small role="status">{note}</small></aside>
+ <div className="avbox avtabs">{tabs.map((t,i)=>{const Icon=icons[i];return <button key={t} aria-pressed={tab===i} onClick={()=>choose(i)}><Icon/>{t}</button>})}</div>
+ <div className="avbottom">
+ {tab===0&&<section className="avbox avdesc"><h2>Açıklama</h2><p>{location} konumundaki {year} model {title}, {km} kullanımda. {gear} vitesli araç için istenen fiyat {price}.</p><h2><Star fill="#ffca12" color="#ffca12"/>Öne çıkan özellikler</h2>{[type,gear,fuel,...(bmw?['M Sport']:[])].map(x=><span key={x}>{x}</span>)}</section>}
+ {(tab===0||tab===3)&&paint}
+ {tab===1&&<section className="avbox avdesc"><h2>Araç özellikleri</h2>{facts.map(([k,v])=><p key={k}>{k} · {v}</p>)}</section>}
+ {tab===2&&<section className="avbox avdesc"><h2>Ekspertiz</h2>Bu ilanda ekspertiz raporu paylaşılmamış.</section>}
+ {tab===4&&<section className="avbox avdesc"><h2>Gerçek Maliyet</h2>{['Sigorta','Vergi','Bakım'].map((k,i)=><label key={k}>{k} (TL)<input type="number" min="0" value={cost[i]} onChange={e=>setCost(cost.map((v,j)=>i===j?e.target.value:v))}/></label>)}<h2>Toplam · {(Number(price.replace(/\D/g,''))+cost.reduce((a,v)=>a+Math.max(0,Number(v)),0)).toLocaleString('tr-TR')} TL</h2></section>}
+ {tab===5&&<section className="avbox avdesc"><h2>{location}</h2><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(location.split(' · ').reverse().join(', '))} target="_blank" rel="noreferrer">İlçeyi haritada aç ↗</a></section>}
+ </div></div>
+ <dialog ref={gallery} className="avlarge"><div className="avpic"><img src={photos[photo]} alt={title}/>{arrows}<button className="avzoom" aria-label="Kapat" onClick={()=>gallery.current?.close()}><X/></button></div></dialog>
+ <dialog ref={message}><h2>Mesaj taslağı</h2><p>Demo ilanına mesaj gönderilemez.</p><textarea aria-label="Mesaj" placeholder="Mesajınız"/><button onClick={()=>message.current?.close()}>Kapat</button></dialog>
+ </main></DetailFrame>
 }
