@@ -1,0 +1,16 @@
+.signin{min-height:100svh;display:grid;place-items:center;padding:48px 16px;background:linear-gradient(168deg,#092d52 0%,#134671 31%,#ffcc10 31%,#ffcc10 31.5%,#f3f7fc 31.5%);color:#123457;font-size:14px}
+.signin section{width:min(100%,430px);background:white;padding:0 clamp(20px,5vw,36px) 24px;border-radius:22px;text-align:center;box-shadow:0 15px 54px #10355a20}
+.signin img{width:82px;margin:-35px auto 14px;border-radius:50%;box-shadow:0 3px 12px #1233}
+.signin h1{font:700 25px var(--font-manrope);margin-bottom:18px}
+.role-choice,.role-choice button,.signin-primary{display:flex;align-items:center;justify-content:center;gap:8px}
+.role-choice{background:#eef3f8;border-radius:14px;padding:5px}
+.role-choice button{flex:1;padding:11px;border-radius:10px;font-weight:600}
+.role-choice [aria-pressed=true]{background:#10365e;color:white}
+.signin label{display:block;text-align:left;margin:16px 0 6px;font-weight:500}
+.signin input{width:100%;border:1px solid #cdd9e5;border-radius:11px;padding:11px 40px 11px 12px;font-size:16px}
+.pass{position:relative}.pass button{position:absolute;right:0;top:0;height:100%;padding:12px}
+.signin-primary{width:100%;background:#ffcc0c;border-radius:12px;font-weight:700;padding:14px;margin-top:20px}
+.demo-key{margin-top:18px;background:#f3f7fc;border-radius:12px;padding:13px;font-size:13px;overflow-wrap:anywhere}
+.demo-key p{margin:5px 0}.demo-key button{color:#12528c;text-decoration:underline;font-weight:600}
+.signin-link{display:block;margin:16px auto 0;color:#456080}
+.signin [role=alert]{color:#ad2432;margin-top:12px}

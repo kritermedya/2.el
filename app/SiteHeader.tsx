@@ -1,6 +1,6 @@
 'use client'
 import type { Dispatch, SetStateAction } from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { CarFront, House, Calculator, Zap, Search, Moon, Sun, Heart, Plus, Mail, UserRound } from 'lucide-react'
 
 import LocationPicker from './LocationPicker'
@@ -25,6 +25,8 @@ export default function SiteHeader({ navyTheme, setNavyTheme, open, browse, onSe
     if(onSearch) onSearch(term.trim())
     else window.location.href='/?q='+encodeURIComponent(term.trim())+'#featured'
   }
+  const [account,label]=useState('Giriş Yap')
+  useEffect(()=>{try{const role=sessionStorage.getItem('2el-demo-role');if(role==='seller'||role==='buyer')label(role==='seller'?'Satıcı':'Alıcı')}catch{}},[])
   return <header className="premium-header">
     <svg className="ribbon" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sea" x2="0" y2="1"><stop stopColor="#194e80"/><stop offset="1" stopColor="#03294f"/></linearGradient></defs><path fill="url(#sea)" stroke="#ffca08" strokeWidth="2" d="M-5 44H195C242 44 231 88 283 88H1450V151H-5Z"/><path fill="#ffca08" d="M1310 150C1370 150 1362 88 1440 88V150Z"/></svg><div className="premium-wrap">
       <a className="premium-logo" href="/" aria-label="2.el.tr ana sayfa">
@@ -38,7 +40,7 @@ export default function SiteHeader({ navyTheme, setNavyTheme, open, browse, onSe
         <div className="premium-actions">
           <button type="button" onClick={()=>open('favorites')} aria-label="Favoriler"><Heart/><span>Favoriler</span></button>
           <button type="button" onClick={()=>open('messages')} aria-label="Mesajlar"><Mail/><span>Mesajlar</span></button>
-          <button type="button" onClick={()=>open('login')} aria-label="Giriş yap"><UserRound/><span>Giriş Yap</span></button>
+          <button type="button" onClick={()=>window.location.assign('/giris')} aria-label={account} title={account}><UserRound/><span>{account}</span></button>
         </div>
         <button className="premium-post" type="button" onClick={()=>open('sell')}><Plus size={23} strokeWidth={2.6}/><span>Hızlı İlan Ver</span></button>
       </div>
