@@ -43,8 +43,8 @@ export default function SiteHeader({ navyTheme, setNavyTheme, open, browse, onSe
         <button className="premium-post" type="button" onClick={()=>open('sell')}><Plus size={23} strokeWidth={2.6}/><span>Hızlı İlan Ver</span></button>
       </div>
       <nav className="premium-nav" aria-label="Ana menü">
-        <button aria-current={category === 'oto' ? 'page' : undefined} onClick={()=>browse('oto')}><CarFront/><span>Oto İlanları</span></button>
-        <button aria-current={category === 'emlak' ? 'page' : undefined} onClick={()=>browse('emlak')}><House/><span>Emlak İlanları</span></button>
+        <button aria-current={category === 'oto' ? 'page' : undefined} onClick={()=>window.location.assign('/oto')}><CarFront/><span>Oto İlanları</span></button>
+        <button aria-current={category === 'emlak' ? 'page' : undefined} onClick={()=>window.location.assign('/emlak')}><House/><span>Emlak İlanları</span></button>
         <button className="premium-compare" onClick={()=>open('compare')} aria-label="Kıyasla - ilan karşılaştır"><KiyaslaBrand light/></button>
         <button onClick={()=>open('cost')}><Calculator/><span>Gerçek Maliyet</span></button>
         <button aria-current={category==='acil'?'page':undefined} onClick={()=>browse('acil')}><Zap color="#ffd128"/><span>ACİL İlanlar</span></button>

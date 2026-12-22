@@ -13,14 +13,7 @@ import SiteHeader from './SiteHeader'
 import { content, stages, listingImages } from './content'
 import { exampleListings } from './example-listings'
 
-const groups = [
-  {id:'emlak',label:'Emlak',Icon:House,items:['Konut','İş Yeri','Arsa','Konut Projeleri','Bina','Devre Mülk','Turistik Tesis']},
-  {id:'oto',label:'Vasıta',Icon:CarFront,items:['Otomobil','Arazi, SUV & Pickup','Elektrikli Araçlar','Motosiklet','Minivan & Panelvan','Ticari Araçlar','Kiralık Araçlar','Deniz Araçları','Hasarlı Araçlar','Klasik Araçlar','Karavan','Tarım Araçları']}
-]
-function subcategory(item: typeof exampleListings[number]) {
-  return item.category==='emlak' ? 'Konut' : item.id==='oto-6' ? 'Arazi, SUV & Pickup' : 'Otomobil'
-}
-const urgent = new Set(['oto-2','emlak-2','oto-3','emlak-3','oto-8','emlak-9'])
+import {groups,subcategory,urgent} from './catalog'
 const stepIcons = [Camera, Sparkles, SquarePen, Send]
 const activeSlides = content.slides.filter(slide => slide.active).sort((a, b) => a.order - b.order)
 const labels: Record<string, string> = {
@@ -129,6 +122,7 @@ export default function Home() {
         {groups.map(({id,label,Icon,items})=>{
           const pool=exampleListings.filter(x=>x.category===id && (!city||x.location.split(' · ')[0]===city))
           function pick(value:string) {
+            if(!value){ window.location.assign('/'+id);return }
             setCategory(id)
             setFilter(id)
             setSearch('')
