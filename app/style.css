@@ -302,3 +302,49 @@ body{font-size:72%}
 .site .filters{flex-wrap:wrap}
 @media(max-width:1250px){.site .listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.site .listing-grid{grid-template-columns:minmax(0,1fr)}.site .listing{grid-template-columns:min(30%,135px) minmax(0,1fr);min-height:116px;padding-inline:3px;gap:10px}.site .listing-actions button{width:34px;height:34px}}
+
+/* Shared desktop content edges and compact listing toolbar */
+.site{--home-width:min(1240px,92%)}
+.site main>.shell,.site .air-slide{width:var(--home-width);max-width:1240px;margin-inline:auto}
+.site main:has(>.air-slide){padding-top:16px}
+.site .air-slide{border-radius:18px;overflow:hidden}
+.site .search,.site .features{margin-block:12px}
+.site .features .feature{min-height:72px;padding:12px 14px;gap:11px}
+.site .features .feature>svg:is(.lucide,svg){scale:1;width:38px;height:38px;padding:9px}
+.site .features .feature strong{font-size:14px}
+.site .features .feature small{font-size:12px}
+.site .categories{gap:12px}
+.site .categories .category{height:122px;border-radius:16px;box-shadow:0 3px 12px #102c5008}
+.site .category-arrow{width:36px;transition:transform .4s ease}
+.site .listings{padding:24px 0 32px}
+.site .listing-head{justify-content:flex-start;gap:12px;margin-bottom:10px}
+.site .listing-head>div:first-child{margin-right:auto}
+.site .listing-head .demo-primary{order:2;min-height:34px;padding:6px 13px;font-size:12px}
+.site .listing-head h2{font-size:18px}
+.site .listing-head p{font-size:12px}
+.site .listing-grid{column-gap:14px}
+.site .listing{padding:9px 6px;gap:11px;min-height:110px}
+@media(min-width:1350px){
+.site .premium-header{--h:134px}
+.site .premium-wrap{max-width:1380px;margin:auto;padding:0 60px 0 264px}
+.site .premium-top{font-size:13px;gap:20px}
+.site .premium-nav{font-size:15px}
+.site .premium-actions{gap:20px;padding-left:20px}
+.site .premium-search button{height:38px}
+.site .premium-post{height:46px}
+.site .premium-header .ribbon{width:100%}
+.site .premium-header{max-width:1380px;margin:auto}
+}
+@media(max-width:760px){
+.site{--home-width:calc(100% - 24px)}
+.site main:has(>.air-slide){padding-top:10px}
+.site .air-slide{border-radius:13px}
+.site .features .feature{padding:10px;gap:7px}
+.site .features .feature strong{font-size:13px}
+.site .categories .category{height:100px}
+.site .listings{padding-top:18px}
+.site .listing-head{gap:8px}
+.site .listing-head .filters{order:3;width:100%}
+.site .listing-head h2{font-size:16px}
+.site .listing{min-height:114px}
+}
