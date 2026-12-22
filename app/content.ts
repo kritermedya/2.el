@@ -1,19 +1,19 @@
 export const content = {
   logo: '/logo.png',
   slides: [{
-    lines: ['SEN İLAN RESMİNİ ÇEK,', 'GERİSİNİ BİZE BIRAK!'],
-    desktop: '/hero.webp',
-    mobile: '/hero-mobile.webp',
+    lines: ['Fotoğrafı sen çek, ilanı biz hazırlayalım.', 'Yapay zekâ ilan bilgilerini senin için doldursun.'],
+    desktop: '/air.webp',
+    mobile: '/phone.webp',
     button: 'Hızlı İlan Ver',
     action: 'sell',
     order: 1,
     active: true,
   }],
   features: [
-    { id: 'match', title: 'Akıllı Eşleşme', text: 'Ne aradığını söyle, ilan seni bulsun.' },
-    { id: 'cost', title: 'Gerçek Maliyet Hesabı', text: 'Tüm giderleriyle maliyetini gör.' },
+    { id: 'match', title: 'Akıllı Eşleşme', text: 'İlan seni bulsun.' },
+    { id: 'cost', title: 'Gerçek Maliyet', text: 'Tüm giderleri hesapla.' },
     { id: 'sell', title: 'Hızlı İlan Ver', text: 'Fotoğraf çek, hemen yayınla.' },
-    { id: 'notes', title: 'İlanına Not Ekle', text: 'Kendi değerlendirmelerini kaydet.' },
+    { id: 'notes', title: 'İlanına Not Ekle', text: 'Notlarını kaydet.' },
   ],
   categories: [
     { id: 'oto', title: 'Oto İlanları', text: 'Otomobil, SUV, ticari ve daha fazlası', image: '/oto.webp' },

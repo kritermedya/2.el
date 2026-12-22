@@ -118,22 +118,13 @@ export default function Home() {
   return <div className="site" data-theme={navyTheme ? 'navy' : 'yellow'}>
     <SiteHeader mobile={mobile} setMobile={setMobile} navyTheme={navyTheme} setNavyTheme={setNavyTheme} open={open} browse={browse} category={filter==='all'?category:filter} onLocationChange={value=>{setCity(value);listings.current?.scrollIntoView()}} onSearch={value=>{setQuery(value);setSearch(value);setFilter('all');listings.current?.scrollIntoView()}}/>
     <main>
-      <section className="hero" aria-label="Hızlı ilan verme">
-        <picture className="hero-art" key={slide.desktop}>
-          <source media="(max-width: 700px)" srcSet={slide.mobile}/>
-          <img src={slide.desktop} alt="Yapay zekâ kamera ekranı, otomobil ve modern konut" fetchPriority="high"/>
-        </picture>
-        <div className="hero-copy">
-          <h1>{slide.lines[0]}<br/><span>{slide.lines[1]}</span></h1>
-          <ol className="stages">{stages.map((stage, index) => {
-            const Icon = stepIcons[index]
-            return <li key={stage}><span className="step-icon"><Icon/></span><span>{stage}</span>{index < stages.length - 1 && <ChevronsRight className="step-arrow" aria-hidden="true"/>}</li>
-          })}</ol>
-          <button className="yellow hero-post" onClick={() => open(slide.action)}><Camera/> {slide.button} <ArrowRight/></button>
-        </div>
-        <button className="slider-arrow previous" aria-label="Önceki slayt" disabled={singleSlide} onClick={() => moveSlide(-1)}><ChevronLeft/></button>
+      <section className="air-slide" aria-label="Hızlı ilan verme">
+        <h1><button onClick={()=>open(slide.action)} aria-label={slide.button + ' — ' + slide.lines.join(' ')}>
+          <picture key={slide.desktop}><source media="(max-width:700px)" srcSet={slide.mobile}/><img src={slide.desktop} alt={slide.lines.join(' ')} fetchPriority="high"/></picture>
+        </button></h1>
+        {!singleSlide && <><button className="slider-arrow previous" aria-label="Önceki slayt" disabled={singleSlide} onClick={() => moveSlide(-1)}><ChevronLeft/></button>
         <button className="slider-arrow next" aria-label="Sonraki slayt" disabled={singleSlide} onClick={() => moveSlide(1)}><ChevronRight/></button>
-        <div className="indicators">{activeSlides.map((item, index) => <button key={item.order} aria-label={`Slayt ${index + 1}`} aria-current={slideIndex === index} onClick={() => setSlideIndex(index)}/>)}</div>
+        <div className="indicators">{activeSlides.map((item, index) => <button key={item.order} aria-label={`Slayt ${index + 1}`} aria-current={slideIndex === index} onClick={() => setSlideIndex(index)}/>)}</div></>}
       </section>
       <div className="shell">
         <form className="search" onSubmit={event => { event.preventDefault(); browse(category, query.trim()) }}>

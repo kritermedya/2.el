@@ -262,3 +262,31 @@ body{font-size:72%}
 .site svg.lucide:not(.kiyasla-mark svg),.feature>svg:not(.lucide){scale:.72}
 .vehicle-logo{scale:.9}
 @media(max-width:900px){body .site input:not([type=checkbox]),body .site select,body .site textarea{font-size:12.8px!important}}
+
+.air-slide{position:relative;background:#eef3f9}
+.air-slide :is(h1,h1 button,picture,img){display:block;width:100%;margin:0}
+.air-slide picture{animation:appear .5s ease}
+.site .search,.site .features{width:100%;margin:18px auto}
+.site .search{border:1px solid #dfe6ee;padding:8px;gap:8px;grid-template-columns:29% minmax(0,1fr) 12%;box-shadow:0 5px 20px #1739550d}
+.site .switch,.site .query{margin:0;background:#f1f5f9;border-radius:28px;gap:8px}
+.site .switch{gap:0}
+.site .switch:after,.site .feature:before{display:none}
+.site .search :is(.switch button,.query,.search-submit){min-height:46px;margin:0;font-size:14px}
+.site .search svg.lucide{width:19px;height:19px;scale:1}
+.site .features{gap:12px}
+.site .features .feature{border:1px solid #e2e9f0;border-radius:16px;background:white;color:#102e50;padding:16px;gap:12px;min-height:86px}
+.site .features .feature:hover{border-color:#f0c245;box-shadow:0 5px 16px #1935520d}
+.site .features .feature>svg{scale:1;width:42px;height:42px;padding:9px;border-radius:12px;background:#fff4c9;color:#12375d}
+.site .feature strong{font-size:15px;line-height:1.3;color:#12375d}
+.site .feature small{font-size:13px;line-height:1.35;color:#50657b;margin-top:3px}
+.site .category-label strong{font-size:clamp(16px,1.35vw,22px)}
+.site .category-label small{font-size:13px}
+@media(max-width:1080px){.site .features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.site .search{grid-template-columns:minmax(0,1fr) auto}
+.site .features,.site .search{margin:12px auto;gap:8px}
+.site .features .feature{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:12px;gap:8px}
+.site .features .feature>svg{width:34px;height:34px;padding:7px}
+.site .feature strong{font-size:13px}.site .feature small,.site .category-label small{font-size:12px}
+.site .search .search-submit{padding:0 15px}
+}

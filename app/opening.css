@@ -1,9 +1,8 @@
-.opening-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fff 35%,#eaf2fa);animation:intro-out 2.3s ease both}
+.opening-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse,#fff 30%,#edf4fb);animation:veil 2.3s ease both}
 .opening-question,.opening-emblem{grid-area:1/1}
-.opening-question{font-size:clamp(26px,4vw,52px);font-weight:700;letter-spacing:-.045em;color:#092e55;animation:intro-text 2.3s ease both}
-.opening-question::after{content:"";display:block;width:25%;height:4px;background:#ffca08;margin:10px auto;border-radius:4px}
-.opening-emblem{width:clamp(96px,11vw,150px);border-radius:50%;box-shadow:0 12px 32px #092e5526;animation:intro-logo 2.3s ease both}
-@keyframes intro-text{0%{opacity:0;transform:translateY(9px)}12%,36%{opacity:1;transform:none}48%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes intro-logo{0%,46%{opacity:0;transform:scale(.88)}62%,100%{opacity:1;transform:none}}
-@keyframes intro-out{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+.opening-question{font-size:clamp(25px,3vw,46px);font-weight:600;letter-spacing:-.04em;color:#12375d;animation:question 2.3s ease-in-out both}
+.opening-emblem{width:clamp(94px,9vw,142px);border-radius:50%;box-shadow:0 12px 38px #092e551c;animation:badge-in 2.3s ease-in-out both}
+@keyframes question{0%,54%,100%{opacity:0;filter:blur(6px)}0%{transform:translateY(7px)}19%,34%{opacity:1;filter:blur(0);transform:none}54%{transform:translateY(-6px)}}
+@keyframes badge-in{0%,44%{opacity:0;filter:blur(5px);transform:scale(.93)}66%,100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes veil{0%,76%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.opening-screen{display:none}}
